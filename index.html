@@ -116,6 +116,61 @@ table.reporttable tfoot{font-weight:800;background:#f4f7f9;color:#000}
  .fill,.dotted-fill{border-bottom:1px dotted #000!important}
 }
 
+
+/* Report-card alignment, score colours and passport-photo refinements */
+.rhead{display:grid;grid-template-columns:68px minmax(0,1fr) 68px;grid-template-rows:auto auto;gap:5px 12px;align-items:center;text-align:center;min-width:0;overflow:visible}
+.rhead>.logo{grid-column:1;grid-row:1;justify-self:start;align-self:center}
+.rhead>.schoolhead{grid-column:2;grid-row:1;min-width:0;width:100%;text-align:center;overflow-wrap:anywhere}
+.rhead>.pupil-photo{grid-column:3;grid-row:1;width:64px;height:78px;object-fit:cover;justify-self:end;align-self:center;border:1px solid #000;border-radius:2px}
+.rhead>.photo-spacer{grid-column:3;grid-row:1;width:0;height:0;display:block}
+.rhead>.ribbon{grid-column:1 / -1;grid-row:2;justify-self:center;margin:2px auto 0}
+.schoolhead h2,.schoolhead h3,.schoolhead p{overflow-wrap:anywhere;min-width:0}
+.student-details,.detail-row,.detail-row>div{min-width:0;max-width:100%}
+.detail-row{overflow-wrap:anywhere}
+.detail-row>div{display:flex;align-items:baseline;gap:5px;white-space:normal}
+.detail-row b{flex:0 0 auto;white-space:nowrap}
+.fill{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal}
+.row-one{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.row-two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.7fr)}
+.row-three{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1.4fr)}
+.total-score{color:#c62828!important;font-weight:800!important}
+.grade-val{color:#000!important;font-weight:800!important}
+.reporttable td,.reporttable th{min-width:0;overflow-wrap:anywhere}
+.summary-lines{min-width:0;width:100%}
+.summary-first{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.2fr);gap:8px;align-items:baseline;min-width:0}
+.summary-first>span{min-width:0;overflow-wrap:anywhere}
+.summary-lines>div:not(.summary-first){display:flex;align-items:baseline;gap:7px;width:100%;min-width:0;overflow-wrap:anywhere}
+.summary-lines>div:not(.summary-first)>b{flex:0 0 auto;white-space:nowrap}
+.dotted-fill{display:inline-block;flex:1 1 auto;width:auto;min-width:0;max-width:100%;height:1.1em;border-bottom:1px dotted #000;overflow:hidden;white-space:nowrap}
+.report-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);min-width:0}
+.report-footer>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:550px){
+ .rhead{grid-template-columns:48px minmax(0,1fr) 48px;gap:4px 6px}
+ .rhead>.pupil-photo{width:46px;height:58px}
+ .rhead>.logo{width:46px;height:46px}
+ .rhead>.ribbon{grid-column:1/-1}
+ .detail-row{grid-template-columns:minmax(0,1fr)!important}
+ .detail-row>div{min-width:0}
+ .summary-first{grid-template-columns:minmax(0,1fr) minmax(0,.65fr) minmax(0,1fr);gap:4px;font-size:8px}
+ .summary-lines>div:not(.summary-first){gap:5px}
+ .summary-lines>div:not(.summary-first)>b{white-space:normal}
+}
+@media print{
+ *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ .rhead{grid-template-columns:68px minmax(0,1fr) 68px!important;grid-template-rows:auto auto!important;overflow:visible!important}
+ .rhead>.pupil-photo{width:64px!important;height:78px!important}
+ .rhead>.ribbon{grid-column:1/-1!important;grid-row:2!important}
+ .detail-row{grid-template-columns:inherit!important}
+ .row-one{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
+ .row-two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.7fr)!important}
+ .row-three{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1.4fr)!important}
+ .total-score{color:#c62828!important}
+ .grade-val{color:#000!important}
+ .redval{color:#c62828!important}
+ .summary-first{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.2fr)!important}
+ .report-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr)!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -194,8 +249,8 @@ function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.
 function currentSubjects(){return db.subjects[$('class').value]}
 function renderChips(){$('classLabel').textContent=$('class').value;$('subjectChips').innerHTML=currentSubjects().map((s,i)=>`<span class="chip">${esc(s)} <button data-sub="${i}">×</button></span>`).join('');$('subjectChips').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{let sub=currentSubjects()[+b.dataset.sub];if(!confirm('Remove '+sub+' from '+$('class').value+'?'))return;currentSubjects().splice(+b.dataset.sub,1);records().forEach(p=>{if(p.marks)delete p.marks[sub]});renderAll()})}
 function renderSheet(){let subs=currentSubjects();$('sheetHead').innerHTML='<tr><th>#</th><th>Learner name</th><th>Admission / roll no.</th><th>Passport</th>'+subs.map(s=>`<th colspan="3">${esc(s)}<br><small>Class / Exam / Total</small></th>`).join('')+'<th>Total</th><th>Average</th><th>Grade</th><th>Position</th><th>Actions</th></tr>';
-$('sheetBody').innerHTML=records().map((p,i)=>`<tr data-pid="${p.id}"><td>${i+1}</td><td><input data-f="name" value="${esc(p.name)}" placeholder="Learner full name"></td><td><input data-f="roll" value="${esc(p.roll||'')}" placeholder="Roll no."></td><td><input class="photo-cell" type="file" data-photo accept="image/*" title="Passport photo"></td>${subs.map((s,j)=>{let m=p.marks?.[s]||{};let total=m.classScore!==''&&m.classScore!==undefined&&m.examScore!==''&&m.examScore!==undefined?(+m.classScore||0)+(+m.examScore||0):'';return `<td><input type="number" min="0" max="50" data-subject="${esc(s)}" data-part="classScore" value="${m.classScore??''}" placeholder="0–50"></td><td><input type="number" min="0" max="50" data-subject="${esc(s)}" data-part="examScore" value="${m.examScore??''}" placeholder="0–50"></td><td data-total="${esc(s)}">${total===''?'—':total}</td>`}).join('')}<td data-sum>${sum(p)||'—'}</td><td data-avg>${completedCount(p)?average(p).toFixed(1)+'%':'—'}</td><td data-grade>${completedCount(p)?grade(average(p)):'—'}</td><td data-rank>${completedCount(p)?ordinal(rankOf(p,records())):'—'}</td><td><button class="btn soft" data-open>View</button> <button class="btn red" data-delete>×</button></td></tr>`).join('')||`<tr><td colspan="${7+subs.length*3}">No pupils added yet. Select “Add pupil” to begin.</td></tr>`;
-$('sheetBody').querySelectorAll('tr[data-pid]').forEach(tr=>{let p=records().find(x=>x.id===tr.dataset.pid);tr.querySelectorAll('[data-f]').forEach(inp=>inp.oninput=()=>{p[inp.dataset.f]=inp.value;refreshRowAndRanks()});tr.querySelectorAll('[data-subject]').forEach(inp=>inp.oninput=()=>{let s=inp.dataset.subject,k=inp.dataset.part;p.marks=p.marks||{};p.marks[s]=p.marks[s]||{classScore:'',examScore:''};p.marks[s][k]=inp.value===''?'':Math.max(0,Math.min(50,+inp.value));if(inp.value!==String(p.marks[s][k]))inp.value=p.marks[s][k];let m=p.marks[s],v=m.classScore!==''&&m.examScore!==''?(+m.classScore)+(+m.examScore):'';tr.querySelector(`[data-total="${CSS.escape(s)}"]`).textContent=v===''?'—':v;refreshRowAndRanks()});tr.querySelector('[data-photo]').onchange=e=>readImage(e.target.files[0],v=>{p.photo=v;save()});tr.querySelector('[data-open]').onclick=()=>{activeId=p.id;showReportTab()};tr.querySelector('[data-delete]').onclick=()=>{if(confirm('Delete this learner record?')){db.classes[classKey()]=records().filter(x=>x.id!==p.id);renderAll()}}})}
+$('sheetBody').innerHTML=records().map((p,i)=>`<tr data-pid="${p.id}"><td>${i+1}</td><td><input data-f="name" value="${esc(p.name)}" placeholder="Learner full name"></td><td><input data-f="roll" value="${esc(p.roll||'')}" placeholder="Roll no."></td><td><input class="photo-cell" type="file" data-photo accept="image/*" title="Passport photo"><button type="button" class="btn soft" data-clear-photo style="display:block;margin-top:4px;padding:4px 6px">Clear</button></td>${subs.map((s,j)=>{let m=p.marks?.[s]||{};let total=m.classScore!==''&&m.classScore!==undefined&&m.examScore!==''&&m.examScore!==undefined?(+m.classScore||0)+(+m.examScore||0):'';return `<td><input type="number" min="0" max="50" data-subject="${esc(s)}" data-part="classScore" value="${m.classScore??''}" placeholder="0–50"></td><td><input type="number" min="0" max="50" data-subject="${esc(s)}" data-part="examScore" value="${m.examScore??''}" placeholder="0–50"></td><td data-total="${esc(s)}">${total===''?'—':total}</td>`}).join('')}<td data-sum>${sum(p)||'—'}</td><td data-avg>${completedCount(p)?average(p).toFixed(1)+'%':'—'}</td><td data-grade>${completedCount(p)?grade(average(p)):'—'}</td><td data-rank>${completedCount(p)?ordinal(rankOf(p,records())):'—'}</td><td><button class="btn soft" data-open>View</button> <button class="btn red" data-delete>×</button></td></tr>`).join('')||`<tr><td colspan="${7+subs.length*3}">No pupils added yet. Select “Add pupil” to begin.</td></tr>`;
+$('sheetBody').querySelectorAll('tr[data-pid]').forEach(tr=>{let p=records().find(x=>x.id===tr.dataset.pid);tr.querySelectorAll('[data-f]').forEach(inp=>inp.oninput=()=>{p[inp.dataset.f]=inp.value;refreshRowAndRanks()});tr.querySelectorAll('[data-subject]').forEach(inp=>inp.oninput=()=>{let s=inp.dataset.subject,k=inp.dataset.part;p.marks=p.marks||{};p.marks[s]=p.marks[s]||{classScore:'',examScore:''};p.marks[s][k]=inp.value===''?'':Math.max(0,Math.min(50,+inp.value));if(inp.value!==String(p.marks[s][k]))inp.value=p.marks[s][k];let m=p.marks[s],v=m.classScore!==''&&m.examScore!==''?(+m.classScore)+(+m.examScore):'';tr.querySelector(`[data-total="${CSS.escape(s)}"]`).textContent=v===''?'—':v;refreshRowAndRanks()});tr.querySelector('[data-photo]').onchange=e=>{let file=e.target.files[0];if(!file)return;if(file.size>3*1024*1024){alert('Passport photograph must not exceed 3MB. Please choose a smaller image.');e.target.value='';return}readImage(file,v=>{p.photo=v;save();if(!$('reportView').classList.contains('hidden')&&getPupil())$('reportHost').innerHTML=makeReport(getPupil())})};tr.querySelector('[data-clear-photo]').onclick=()=>{p.photo='';tr.querySelector('[data-photo]').value='';save();if(!$('reportView').classList.contains('hidden')&&getPupil())$('reportHost').innerHTML=makeReport(getPupil())};tr.querySelector('[data-open]').onclick=()=>{activeId=p.id;showReportTab()};tr.querySelector('[data-delete]').onclick=()=>{if(confirm('Delete this learner record?')){db.classes[classKey()]=records().filter(x=>x.id!==p.id);renderAll()}}})}
 function refreshRowAndRanks(){let arr=records();document.querySelectorAll('#sheetBody tr[data-pid]').forEach(tr=>{let p=arr.find(x=>x.id===tr.dataset.pid);if(!p)return;tr.querySelector('[data-sum]').textContent=sum(p)||'—';tr.querySelector('[data-avg]').textContent=completedCount(p)?average(p).toFixed(1)+'%':'—';tr.querySelector('[data-grade]').textContent=completedCount(p)?grade(average(p)):'—';tr.querySelector('[data-rank]').textContent=completedCount(p)?ordinal(rankOf(p,arr)):'—'})}
 function readImage(file,cb){if(!file)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
 function getPupil(){return records().find(p=>p.id===activeId)}
@@ -210,21 +265,21 @@ function makeReport(p){
   if(has){totC+=c;totE+=e;tot+=t;n++}
   let subScores=arr.filter(x=>x.marks?.[s]&&x.marks[s].classScore!==''&&x.marks[s].examScore!=='').map(x=>(+x.marks[s].classScore||0)+(+x.marks[s].examScore||0)).sort((a,b)=>b-a);
   let pos=has?ordinal(subScores.indexOf(t)+1):'—';
-  return `<tr><td>${esc(label)}</td><td>${has?c:'—'}</td><td>${has?e:'—'}</td><td>${has?t:'—'}</td><td class="redval">${has?grade(t):'—'}</td><td class="redval">${pos}</td><td>${has?gradeRemark(t):''}</td></tr>`;
+  return `<tr><td>${esc(label)}</td><td>${has?c:'—'}</td><td>${has?e:'—'}</td><td class="total-score redval">${has?t:'—'}</td><td class="grade-val">${has?grade(t):'—'}</td><td class="redval">${pos}</td><td>${has?gradeRemark(t):''}</td></tr>`;
  }).join('');
  let avg=n?tot/n:0,clsPos=rankOf(p,arr),rollCount=arr.length;
  let promotion=String(p.promotion||'').toLowerCase();
  let notPromoted=promotion.includes('not promoted')||promotion==='no';
  let promotedText=notPromoted?'':(p.promotion||'');
  return `<div class="report-page"><article class="report">
- <div class="rhead"><div class="logo">${db.school.logo?`<img src="${db.school.logo}" alt="School logo">`:'SCHOOL<br>LOGO'}</div><div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p><div class="ribbon">TERMINAL REPORT</div></div></div>
+ <div class="rhead"><div class="logo">${db.school.logo?`<img src="${db.school.logo}" alt="School logo">`:``}</div><div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div>${p.photo?`<img class="pupil-photo" src="${p.photo}" alt="Learner passport photograph">`:`<span class="photo-spacer" aria-hidden="true"></span>`}<div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(p.className||'')}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(p.vacation)}</span></div></div>
-  <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(p.reopen)}</span></div><div><b>POS.:</b> <span class="redval">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
+  <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(p.reopen)}</span></div><div><b>POSITION:</b> <span class="redval">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
   <div class="detail-row row-four"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></div>
  </section>
- <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td>${tot}</td><td>—</td><td>—</td><td></td></tr></tfoot></table>
+ <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
  <section class="summary-lines">
   <div class="summary-first"><span><b>Attendance:</b> ${esc(p.attendance||'________')} out of ${esc(p.attendanceOut||'________')}</span><span><b>Position:</b> <strong class="redval">${ordinal(clsPos)}</strong></span><span><b>Promoted to:</b> ${esc(promotedText||'____________')}</span></div>
   <div><b>Conduct:</b> <span class="dotted-fill">${esc(p.conduct||'')}</span></div>
