@@ -171,6 +171,49 @@ table.reporttable tfoot{font-weight:800;background:#f4f7f9;color:#000}
  .report-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr)!important}
 }
 
+/* Final report spacing and large-print table tuning */
+.rhead{padding-bottom:4px!important;gap:3px 10px!important;border-bottom-width:2px!important}
+.rhead>.ribbon{margin:0 auto!important;padding-top:4px!important;padding-bottom:4px!important}
+.student-details{padding:3px 0 5px!important;margin-top:0!important;gap:3px!important}
+.detail-row{gap:7px!important}.detail-row>div{min-height:18px!important}.detail-row b{font-size:10px!important}
+.fill{min-height:15px!important;padding:1px 2px!important}.row-four{padding-top:0!important}
+table.reporttable{width:100%!important;margin:5px 0 6px!important;font-size:12px!important;table-layout:fixed!important}
+table.reporttable th,table.reporttable td{padding:7px 4px!important;line-height:1.22!important;font-size:11px!important;border:1.2px solid #000!important}
+table.reporttable th{font-size:11px!important;line-height:1.18!important;padding-top:7px!important;padding-bottom:7px!important}
+table.reporttable td:first-child,table.reporttable th:first-child{width:19%!important}
+table.reporttable th:last-child{width:23%!important}
+table.reporttable tfoot td{font-size:11px!important;font-weight:800!important}
+@media(max-width:550px){.rhead{padding-bottom:3px!important}.student-details{padding:3px 0 4px!important;gap:2px!important}table.reporttable th,table.reporttable td{font-size:8px!important;padding:4px 2px!important}}
+@media print{
+ @page{size:auto;margin:4mm}
+ html,body{margin:0!important;padding:0!important}
+ .report-page{height:auto!important;min-height:0!important;max-height:269mm!important;overflow:hidden!important;page-break-after:always!important;break-after:page!important}
+ .report-page:last-child{page-break-after:auto!important;break-after:auto!important}
+ .report{box-sizing:border-box!important;width:100%!important;height:269mm!important;min-height:0!important;max-height:269mm!important;padding:3mm 4mm!important;margin:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;overflow:hidden!important}
+ .rhead{padding-bottom:2px!important;gap:2px 8px!important}
+ .rhead>.pupil-photo{width:58px!important;height:70px!important}.rhead>.logo{width:58px!important;height:58px!important}
+ .rhead>.ribbon{margin:0 auto!important;padding:3px 20px!important;font-size:11px!important}
+ .student-details{padding:2px 0 3px!important;gap:2px!important;margin:0!important}
+ .detail-row{gap:6px!important;font-size:10px!important}.detail-row>div{min-height:16px!important}.detail-row b{font-size:9px!important}
+ .fill{font-size:10px!important;min-height:13px!important;padding:0 2px!important}
+ .row-one,.row-two,.row-three{align-items:center!important;white-space:nowrap!important}
+ .row-one>div,.row-two>div,.row-three>div{white-space:nowrap!important}
+ .row-four{font-size:9px!important;padding:0!important}
+ table.reporttable{width:100%!important;margin:3px 0 4px!important;font-size:11px!important}
+ table.reporttable th,table.reporttable td{padding:6px 3px!important;font-size:10.5px!important;line-height:1.12!important;border:1.2px solid #000!important;overflow-wrap:anywhere!important}
+ table.reporttable th{font-size:10px!important;padding-top:6px!important;padding-bottom:6px!important}
+ table.reporttable tfoot td{font-size:10.5px!important}
+ .summary-lines{gap:3px!important;margin:2px 0 4px!important;font-size:10px!important}
+ .summary-lines>div:not(.summary-first){min-height:18px!important;padding:1px 0!important}
+ .summary-first{min-height:19px!important;gap:7px!important}.dotted-fill{height:1em!important}
+ .report-footer{margin-top:2px!important;gap:8px!important}.grading{font-size:9px!important;line-height:1.25!important}
+ .grading strong{font-size:10px!important;margin-bottom:1px!important}.stamp{min-height:70px!important;font-size:10px!important}
+ .sign{margin-top:7px!important;font-size:9px!important}.sign span{padding-top:3px!important}
+ .total-score,.redval{color:#c62828!important}.grade-val{color:#000!important}
+ .reporttable,.reporttable *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ .pupil-photo{display:block!important}.photo-spacer{display:none!important;width:0!important;height:0!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
