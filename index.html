@@ -955,6 +955,34 @@ table.reporttable tfoot td{
  .report table.reporttable tbody td.position-val{font-weight:800!important}
 }
 
+
+/* ===== Final targeted header, bio-position and attendance balance ===== */
+.report .rhead{padding-bottom:7px!important;margin-bottom:4px!important}
+.report .schoolhead h2{font-size:23px!important;line-height:1.12!important}
+.report .schoolhead h3{font-size:18px!important;line-height:1.18!important;margin:3px 0!important}
+.report .schoolhead p{font-size:13px!important;line-height:1.2!important;font-weight:800!important}
+.report .rhead .ribbon{font-size:14px!important;padding:6px 28px!important;letter-spacing:.8px!important}
+.report .bio-position{font-size:15px!important;font-weight:900!important}
+.report .summary-first{font-size:13px!important;line-height:1.4!important;align-items:center!important;gap:10px!important}
+.report .summary-first b,.report .summary-first strong{font-size:inherit!important}
+@media(max-width:550px){
+ .report .schoolhead h2{font-size:15px!important}
+ .report .schoolhead h3{font-size:11.5px!important}
+ .report .schoolhead p{font-size:9px!important}
+ .report .rhead .ribbon{font-size:8px!important;padding:4px 9px!important}
+ .report .bio-position{font-size:11px!important}
+ .report .summary-first{font-size:8.5px!important;gap:4px!important}
+}
+@media print{
+ .report .rhead{padding-bottom:7px!important;margin-bottom:4px!important}
+ .report .schoolhead h2{font-size:23px!important;line-height:1.12!important}
+ .report .schoolhead h3{font-size:18px!important;line-height:1.18!important}
+ .report .schoolhead p{font-size:13px!important;line-height:1.2!important}
+ .report .rhead .ribbon{font-size:14px!important;padding:6px 28px!important;margin-top:3px!important}
+ .report .bio-position{font-size:15px!important;font-weight:900!important}
+ .report .summary-first{font-size:12.5px!important;line-height:1.35!important;gap:9px!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -1042,15 +1070,17 @@ function readImage(file,cb){if(!file)return;let r=new FileReader();r.onload=()=>
 function getPupil(){return records().find(p=>p.id===activeId)}
 function syncAttendanceInputs(){let p=getPupil();$('attendance').value=p?.attendance??'';$('attendanceOut').value=p?.attendanceOut??''}
 function updateActiveAttendance(){let p=getPupil();if(!p&&records().length){activeId=records()[0].id;p=getPupil()}if(!p)return;p.attendance=$('attendance').value;p.attendanceOut=$('attendanceOut').value;save();if(!$('reportView').classList.contains('hidden'))$('reportHost').innerHTML=makeReport(p)}
-function fmtDate(v){if(!v)return '—';return new Date(v+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function fmtDate(v){if(!v)return '—';let m=String(v).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!m)return '—';let year=+m[1],month=+m[2],day=+m[3];let monthName=new Date(Date.UTC(year,month-1,1)).toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});return `${ordinal(day)} ${monthName}, ${year}.`}
 function makeReport(p){
  let subs=db.subjects[p.className]||[],arr=db.classes[[p.className,p.term,p.year].join('|')]||[],totC=0,totE=0,tot=0,n=0;
- const displayOrder=['ENGLISH LANG.','MATHEMATICS','HISTORY','OUR WORLD OUR PEOPLE','INTEGRATED SCIENCE','GHANAIAN LANGUAGE','CREATIVE ARTS','COMPUTING','R.M.E','P.E'];
+ const displayOrder=['ENGLISH LANG.','MATHEMATICS','HISTORY','INTEGRATED SCIENCE','GHANAIAN LANGUAGE','CREATIVE ARTS','COMPUTING','R.M.E'];
  const canonical=s=>String(s).toUpperCase().replace(/\./g,'').replace(/\s+/g,' ').trim();
- const ordered=[...displayOrder.filter(x=>subs.some(s=>canonical(s)===canonical(x))),...subs.filter(s=>!displayOrder.some(x=>canonical(x)===canonical(s)))];
+ const excluded=['P.E','OUR WORLD OUR PEOPLE'];
+ const ordered=[...displayOrder.filter(x=>subs.some(s=>canonical(s)===canonical(x))),...subs.filter(s=>!displayOrder.some(x=>canonical(x)===canonical(s))&&!excluded.some(x=>canonical(s)===canonical(x)))];
+ // Keep totals based on every configured subject, including subjects omitted from the printed rows.
+ for(const s of subs){let m=p.marks?.[s]||{},has=m.classScore!==''&&m.classScore!==undefined&&m.examScore!==''&&m.examScore!==undefined;if(has){totC+=(+m.classScore||0);totE+=(+m.examScore||0);tot+=(+m.classScore||0)+(+m.examScore||0);n++}}
  let rows=ordered.map(label=>{
   let s=subs.find(x=>canonical(x)===canonical(label))||label,m=p.marks?.[s]||{},has=m.classScore!==''&&m.classScore!==undefined&&m.examScore!==''&&m.examScore!==undefined,c=+m.classScore||0,e=+m.examScore||0,t=c+e;
-  if(has){totC+=c;totE+=e;tot+=t;n++}
   let subScores=arr.filter(x=>x.marks?.[s]&&x.marks[s].classScore!==''&&x.marks[s].examScore!=='').map(x=>(+x.marks[s].classScore||0)+(+x.marks[s].examScore||0)).sort((a,b)=>b-a);
   let pos=has?ordinal(subScores.indexOf(t)+1):'—';
   return `<tr><td>${esc(label)}</td><td>${has?c:'—'}</td><td>${has?e:'—'}</td><td class="total-score redval">${has?t:'—'}</td><td class="grade-val">${has?grade(t):'—'}</td><td class="redval position-val">${pos}</td><td>${has?gradeRemark(t):''}</td></tr>`;
@@ -1064,12 +1094,12 @@ function makeReport(p){
  <section class="student-details">
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(p.className||'')}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(p.vacation)}</span></div></div>
-  <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(p.reopen)}</span></div><div><b>POSITION:</b> <span class="redval">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
+  <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(p.reopen)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
   <div class="detail-row row-four"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></div>
  </section>
  <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
  <section class="summary-lines">
-  <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):'________'}</strong> out of <strong class="attendance-out-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):'________'}</strong></span><span><b>Position:</b> <strong class="redval">—</strong></span><span><b>Promoted to:</b> ${esc(promotedText||'____________')}</span></div>
+  <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):'________'}</strong> out of: <strong class="attendance-out-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):'________'}</strong></span><span><b>Position:</b> <strong class="redval">—</strong></span><span><b>Promoted to:</b> ${esc(promotedText||'____________')}</span></div>
   <div><b>Conduct:</b> <span class="dotted-fill">${esc(p.conduct||'')}</span></div>
   <div><b>Interest:</b> <span class="dotted-fill">${esc(p.interest||'')}</span></div>
   <div><b>Class Teacher's Remarks:</b> <span class="dotted-fill">${esc(p.teacherRemark||'')}</span></div>
