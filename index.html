@@ -1095,11 +1095,11 @@ function makeReport(p){
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div><div><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(p.className||'')}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(p.vacation)}</span></div></div>
   <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(p.reopen)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
-  <div class="detail-row row-four"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></div>
+  <div class="detail-row row-four"><span class="not-promoted-label"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></span><span class="academic-year-inline"><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></span></div>
  </section>
  <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
  <section class="summary-lines">
-  <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):'________'}</strong> out of: <strong class="attendance-out-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):'________'}</strong></span><span><b>Position:</b> <strong class="redval">—</strong></span><span><b>Promoted to:</b> ${esc(promotedText||'____________')}</span></div>
+  <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):'________'}</strong> <span class="attendance-out-label">out of:</span> <strong class="attendance-out-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):'________'}</strong></span><span><b>Position:</b> <strong class="redval">—</strong></span><span><b>Promoted to:</b> ${esc(promotedText||'____________')}</span></div>
   <div><b>Conduct:</b> <span class="dotted-fill">${esc(p.conduct||'')}</span></div>
   <div><b>Interest:</b> <span class="dotted-fill">${esc(p.interest||'')}</span></div>
   <div><b>Class Teacher's Remarks:</b> <span class="dotted-fill">${esc(p.teacherRemark||'')}</span></div>
@@ -1332,6 +1332,45 @@ $('printAll').onclick=()=>{if(!records().length){alert('Add pupils first.');retu
  .report .sign{justify-content:center!important;gap:30px!important}
  .report .sign-block{flex:0 1 42%!important;max-width:42%!important}
  .report .sign-line{width:82%!important;margin-left:auto!important;margin-right:auto!important}
+}
+
+
+/* ===== Final bio row, lower-section typography and compact signatures ===== */
+.report .row-four{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:nowrap!important;font-size:12px!important;line-height:1.25!important;padding-top:3px!important}
+.report .not-promoted-label{display:inline-flex!important;align-items:center!important;gap:7px!important;white-space:nowrap!important}
+.report .academic-year-inline{display:inline-flex!important;align-items:center!important;gap:5px!important;white-space:nowrap!important;margin-left:auto!important;font-size:12px!important}
+.report .academic-year-inline b{font-size:12px!important;white-space:nowrap!important}
+.report .academic-year-inline .fill{min-width:75px!important}
+.report .summary-first{grid-template-columns:1.65fr 1fr 1.25fr!important;column-gap:18px!important;align-items:center!important}
+.report .summary-first>span{white-space:nowrap!important;display:flex!important;align-items:baseline!important;gap:5px!important}
+.report .summary-first b,.report .summary-first .attendance-out-label{font-size:13px!important;font-weight:800!important;white-space:nowrap!important}
+.report .summary-first strong{font-size:13px!important;font-weight:800!important;white-space:nowrap!important}
+.report .summary-first>span:first-child{gap:7px!important}
+.report .summary-lines>div:not(.summary-first){font-size:13px!important;line-height:1.4!important;white-space:nowrap!important}
+.report .summary-lines>div:not(.summary-first)>b{font-size:13px!important;font-weight:800!important;white-space:nowrap!important}
+.report .summary-lines .dotted-fill{font-size:13px!important;min-width:55%!important;white-space:nowrap!important}
+.report .sign{justify-content:center!important;gap:30px!important}
+.report .sign-block{flex:0 1 42%!important;max-width:42%!important}
+.report .sign-line{width:62%!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:550px){
+ .report .row-four{font-size:8.5px!important;gap:5px!important}
+ .report .academic-year-inline,.report .academic-year-inline b{font-size:8.5px!important}
+ .report .academic-year-inline .fill{min-width:55px!important}
+ .report .summary-first{grid-template-columns:1.65fr 1fr 1.25fr!important;column-gap:7px!important}
+ .report .summary-first>span{gap:2px!important}
+ .report .summary-first b,.report .summary-first .attendance-out-label,.report .summary-first strong{font-size:8.5px!important}
+ .report .summary-lines>div:not(.summary-first),.report .summary-lines>div:not(.summary-first)>b,.report .summary-lines .dotted-fill{font-size:9px!important}
+ .report .sign{gap:12px!important}
+ .report .sign-line{width:62%!important}
+}
+@media print{
+ .report .row-four{font-size:12px!important}
+ .report .academic-year-inline,.report .academic-year-inline b{font-size:12px!important}
+ .report .summary-first{grid-template-columns:1.65fr 1fr 1.25fr!important;column-gap:18px!important}
+ .report .summary-first b,.report .summary-first .attendance-out-label,.report .summary-first strong{font-size:12.5px!important}
+ .report .summary-lines>div:not(.summary-first),.report .summary-lines>div:not(.summary-first)>b,.report .summary-lines .dotted-fill{font-size:12.5px!important;line-height:1.3!important}
+ .report .sign{justify-content:center!important;gap:30px!important}
+ .report .sign-line{width:62%!important}
 }
 
 </style></head><body>${winContent}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
