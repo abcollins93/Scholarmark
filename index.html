@@ -1045,6 +1045,32 @@ table.reporttable tfoot td{
  #bulkEditSection .bulk-edit-table tbody tr:focus-within>td{background:#dbeafe!important}
  #bulkEditSection .bulk-edit-table td input[data-bulk-field="attendance"]{width:76px!important;min-width:76px!important;max-width:76px!important;text-align:center!important;font-variant-numeric:tabular-nums}
 }
+
+/* ===== Final shared report-card polish: bio row, remarks, table and signatures ===== */
+.report .row-four{display:flex!important;justify-content:space-between!important;align-items:baseline!important;width:100%!important;gap:12px!important;flex-wrap:nowrap!important}
+.report .row-four .not-promoted-label{display:inline-flex!important;align-items:center!important;white-space:nowrap!important;flex:0 0 auto!important}
+.report .row-four .academic-year-inline{display:inline-flex!important;align-items:baseline!important;justify-content:flex-end!important;white-space:nowrap!important;margin-left:auto!important;flex:0 0 auto!important}
+.report table.reporttable th,.report table.reporttable td{padding-top:7px!important;padding-bottom:7px!important}
+.report .summary-lines{font-size:13px!important}
+.report .summary-lines>div:not(.summary-first){font-size:13px!important;line-height:1.2!important;min-height:23px!important;padding:2px 1px!important;white-space:nowrap!important}
+.report .summary-lines>div:not(.summary-first)>b{font-size:13px!important;line-height:1.2!important}
+.report .summary-lines .dotted-fill{font-size:13px!important;line-height:1.2!important;text-transform:uppercase!important;font-weight:400!important;white-space:nowrap!important}
+.report .summary-first{font-size:12.5px!important;white-space:nowrap!important;gap:12px!important}
+.report .summary-first b,.report .summary-first strong,.report .summary-first span{font-size:12.5px!important}
+.report .sign{gap:24px!important}
+.report .sign-block{flex:0 1 40%!important;max-width:40%!important}
+.report .sign-line{width:78%!important;margin-left:auto!important;margin-right:auto!important}
+@media print{
+ #bulk-print-root .report .row-four{justify-content:space-between!important;align-items:baseline!important;width:100%!important;gap:12px!important;flex-wrap:nowrap!important}
+ #bulk-print-root .report .row-four .academic-year-inline{margin-left:auto!important;justify-content:flex-end!important}
+ #bulk-print-root .report table.reporttable th,#bulk-print-root .report table.reporttable td{padding-top:7px!important;padding-bottom:7px!important}
+ #bulk-print-root .report .summary-lines>div:not(.summary-first){font-size:13px!important;line-height:1.2!important;min-height:23px!important;padding:2px 1px!important;white-space:nowrap!important}
+ #bulk-print-root .report .summary-lines>div:not(.summary-first)>b,#bulk-print-root .report .summary-lines .dotted-fill{font-size:13px!important;line-height:1.2!important;white-space:nowrap!important}
+ #bulk-print-root .report .summary-lines .dotted-fill{text-transform:uppercase!important;font-weight:400!important}
+ #bulk-print-root .report .summary-first,#bulk-print-root .report .summary-first b,#bulk-print-root .report .summary-first strong,#bulk-print-root .report .summary-first span{font-size:12.5px!important;white-space:nowrap!important}
+ #bulk-print-root .report .sign-block{flex:0 1 40%!important;max-width:40%!important}
+ #bulk-print-root .report .sign-line{width:78%!important;margin-left:auto!important;margin-right:auto!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
