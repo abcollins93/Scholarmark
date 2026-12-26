@@ -1073,10 +1073,10 @@ function updateActiveAttendance(){let p=getPupil();if(!p&&records().length){acti
 function fmtDate(v){if(!v)return '—';let m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '—';let year=+m[1],month=+m[2],day=+m[3];let monthName=new Date(Date.UTC(year,month-1,1)).toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});return ordinal(day)+' '+monthName+', '+year+'.'}
 function makeReport(p){
  let subs=db.subjects[p.className]||[],arr=db.classes[[p.className,p.term,p.year].join('|')]||[],totC=0,totE=0,tot=0,n=0;
- const displayOrder=['ENGLISH LANG.','MATHEMATICS','HISTORY','INTEGRATED SCIENCE','GHANAIAN LANGUAGE','CREATIVE ARTS','COMPUTING','R.M.E'];
+ const displayOrder=[['ENGLISH LANG.','ENGLISH'],['MATHEMATICS'],['HISTORY'],['INTEGRATED SCIENCE','SCIENCE'],['GHANAIAN LANGUAGE','TWI'],['CREATIVE ARTS'],['COMPUTING'],['R.M.E']];
  const canonical=s=>String(s).toUpperCase().replace(/\./g,'').replace(/\s+/g,' ').trim();
  const excluded=['P.E','OUR WORLD OUR PEOPLE'];
- const ordered=[...displayOrder.filter(x=>subs.some(s=>canonical(s)===canonical(x))),...subs.filter(s=>!displayOrder.some(x=>canonical(x)===canonical(s))&&!excluded.some(x=>canonical(s)===canonical(x)))];
+ const ordered=[...displayOrder.map(group=>subs.find(s=>group.some(x=>canonical(s)===canonical(x)))).filter(Boolean),...subs.filter(s=>!displayOrder.some(group=>group.some(x=>canonical(s)===canonical(x)))&&!excluded.some(x=>canonical(s)===canonical(x)))];
  // Keep totals based on every configured subject, including subjects omitted from the printed rows.
  for(const s of subs){let m=p.marks?.[s]||{},has=m.classScore!==''&&m.classScore!==undefined&&m.examScore!==''&&m.examScore!==undefined;if(has){totC+=(+m.classScore||0);totE+=(+m.examScore||0);tot+=(+m.classScore||0)+(+m.examScore||0);n++}}
  let rows=ordered.map(label=>{
