@@ -1102,6 +1102,27 @@ table.reporttable tfoot td{
  #bulk-print-root .report-card table.reporttable tbody td:last-child{color:#111!important;font-weight:400!important;text-transform:uppercase!important}
  #bulk-print-root .report-card .redval,#bulk-print-root .report-card .total-score.redval,#bulk-print-root .report-card .bio-position{color:#b4232f!important;font-weight:700!important}
 }
+
+/* ===== Optional report header images: never show empty frames ===== */
+.report-card .rhead{display:grid;grid-template-areas:"crest heading photo" "ribbon ribbon ribbon";grid-template-columns:68px minmax(0,1fr) 68px;align-items:center}
+.report-card .rhead .school-logo{grid-area:crest;width:68px;height:68px;object-fit:contain;border:0!important;display:block}
+.report-card .rhead .schoolhead{grid-area:heading;min-width:0;text-align:center}
+.report-card .rhead .pupil-photo{grid-area:photo;width:68px;height:82px;object-fit:cover;border:1px solid #111;display:block}
+.report-card .rhead .ribbon{grid-area:ribbon;justify-self:center}
+.report-card .rhead.no-logo.no-photo{grid-template-areas:"heading" "ribbon";grid-template-columns:minmax(0,1fr)}
+.report-card .rhead.no-logo.no-photo .schoolhead{grid-area:heading;grid-column:1}
+.report-card .rhead.no-logo.no-photo .ribbon{grid-area:ribbon;grid-column:1}
+.report-card .rhead.no-logo.has-photo{grid-template-areas:"heading photo" "ribbon ribbon";grid-template-columns:minmax(0,1fr) 68px}
+.report-card .rhead.has-logo.no-photo{grid-template-areas:"crest heading" "ribbon ribbon";grid-template-columns:68px minmax(0,1fr)}
+.report-card .rhead.no-logo .school-logo,.report-card .rhead.no-photo .pupil-photo{display:none!important}
+@media print{
+ #bulk-print-root .report-card .rhead{display:grid!important;grid-template-areas:"crest heading photo" "ribbon ribbon ribbon"!important;grid-template-columns:68px minmax(0,1fr) 68px!important}
+ #bulk-print-root .report-card .rhead.no-logo.no-photo{grid-template-areas:"heading" "ribbon"!important;grid-template-columns:minmax(0,1fr)!important}
+ #bulk-print-root .report-card .rhead.no-logo.has-photo{grid-template-areas:"heading photo" "ribbon ribbon"!important;grid-template-columns:minmax(0,1fr) 68px!important}
+ #bulk-print-root .report-card .rhead.has-logo.no-photo{grid-template-areas:"crest heading" "ribbon ribbon"!important;grid-template-columns:68px minmax(0,1fr)!important}
+ #bulk-print-root .report-card .rhead.no-logo .school-logo,#bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
+ #bulk-print-root .report-card .rhead .school-logo{border:0!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -1250,6 +1271,9 @@ function suggestTeacherRemark(){let p=getPupil();if(!p){$('remarkSuggestionStatu
 function updateActiveAttendance(){let p=getPupil();if(!p&&records().length){activeId=records()[0].id;p=getPupil()}if(!p)return;p.attendance=$('attendance').value;p.attendanceOut=$('attendanceOut').value;save();if(!$('reportView').classList.contains('hidden'))$('reportHost').innerHTML=makeReport(p)}
 function fmtDate(v){if(!v)return '—';let m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '—';let year=+m[1],month=+m[2],day=+m[3];let monthName=new Date(Date.UTC(year,month-1,1)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});return ordinal(day)+' '+monthName+', '+year+'.'}
 function makeReport(p){
+ const hasSchoolLogo=typeof db.school.logo==='string'&&db.school.logo.trim().length>0;
+ const hasPupilPhoto=typeof p.photo==='string'&&p.photo.trim().length>0;
+ const headerSlots=(hasSchoolLogo?'has-logo':'no-logo')+' '+(hasPupilPhoto?'has-photo':'no-photo');
  const vacationValue=p.vacationDate||p.vacation||'',nextTermValue=p.nextTermDate||p.reopen||'';
  const conductValue=p.conduct??'',interestValue=p.interest??'',teacherRemarkValue=p.remarks||p.teacherRemark||'',headRemarkValue=p.headTeacherRemarks||p.headRemark||'';
  let subs=db.subjects[p.className]||[],arr=db.classes[[p.className,p.term,p.year].join('|')]||[],totC=0,totE=0,tot=0,n=0;
@@ -1270,7 +1294,7 @@ function makeReport(p){
  let notPromoted=promotion.includes('not promoted')||promotion==='no';
  let promotedText=notPromoted?'':(p.promotion||'');
  return `<div class="report-page"><article class="report report-card">
- <div class="rhead">${db.school.logo?`<img class="school-logo" src="${db.school.logo}" alt="School logo">`:``}<div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div>${p.photo?`<img class="pupil-photo" src="${p.photo}" alt="Learner passport photograph">`:`<span class="photo-spacer" aria-hidden="true"></span>`}<div class="ribbon">TERMINAL REPORT</div></div>
+ <div class="rhead ${headerSlots}">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="School logo" onerror="this.remove();this.closest('.rhead').classList.remove('has-logo');this.closest('.rhead').classList.add('no-logo')">`:``}<div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div>${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="Learner passport photograph" onerror="this.remove();this.closest('.rhead').classList.remove('has-photo');this.closest('.rhead').classList.add('no-photo')">`:``}<div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(p.className||'')}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
