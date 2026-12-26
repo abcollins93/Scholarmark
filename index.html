@@ -397,6 +397,112 @@ table.reporttable th:last-child,table.reporttable td:last-child{width:26%!import
   }
 }
 
+
+/* ===== Targeted results-table vertical emphasis ===== */
+table.reporttable{
+  width:100%!important;
+  table-layout:fixed!important;
+  border-collapse:collapse!important;
+  border:1.6px solid #111!important;
+  margin:5px 0 7px!important;
+  font-size:12.5px!important;
+}
+table.reporttable th,
+table.reporttable td{
+  border:1.2px solid #111!important;
+  padding:10px 4px!important;
+  font-size:12px!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+  vertical-align:middle!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+table.reporttable th{
+  font-size:11.5px!important;
+  font-weight:800!important;
+  white-space:normal!important;
+}
+table.reporttable th:first-child,
+table.reporttable td:first-child{text-align:left!important}
+table.reporttable th:nth-child(6),
+table.reporttable td:nth-child(6){
+  width:9%!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+}
+table.reporttable th:last-child,
+table.reporttable td:last-child{width:21%!important}
+table.reporttable tfoot td{
+  padding-top:11px!important;
+  padding-bottom:11px!important;
+  font-size:12.5px!important;
+  font-weight:800!important;
+}
+.row-one>div:first-child .fill{
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.3!important;
+}
+@media(max-width:550px){
+  table.reporttable th,table.reporttable td{
+    font-size:8.5px!important;
+    padding:5px 2px!important;
+  }
+  table.reporttable tfoot td{font-size:9px!important;padding-top:6px!important;padding-bottom:6px!important}
+}
+@media print{
+  @page{size:A4 portrait;margin:6mm 8mm}
+  .report-page{
+    box-sizing:border-box!important;
+    height:285mm!important;
+    min-height:285mm!important;
+    max-height:285mm!important;
+    overflow:hidden!important;
+  }
+  .report{
+    box-sizing:border-box!important;
+    width:100%!important;
+    height:285mm!important;
+    min-height:285mm!important;
+    max-height:285mm!important;
+    padding:3mm 4mm!important;
+    overflow:hidden!important;
+    justify-content:space-between!important;
+  }
+  table.reporttable{
+    flex-shrink:0!important;
+    margin:3px 0 4px!important;
+  }
+  table.reporttable th,
+  table.reporttable td{
+    padding:9px 3px!important;
+    font-size:11.5px!important;
+    line-height:1.2!important;
+    border:1.2px solid #111!important;
+  }
+  table.reporttable th{
+    font-size:10.5px!important;
+    white-space:normal!important;
+  }
+  table.reporttable th:nth-child(6),
+  table.reporttable td:nth-child(6){
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+  }
+  table.reporttable tfoot td{
+    padding-top:10px!important;
+    padding-bottom:10px!important;
+    font-size:12px!important;
+    font-weight:800!important;
+  }
+  .row-one>div:first-child .fill{
+    font-size:13px!important;
+    font-weight:800!important;
+  }
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
