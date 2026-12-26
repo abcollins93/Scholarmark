@@ -795,6 +795,44 @@ $('printAll').onclick=()=>{if(!records().length){alert('Add pupils first.');retu
  .report .sign{margin-top:9px!important}
 }
 
+
+/* ===== A4 full-page report sizing: preserve report content and calculations ===== */
+@page{size:A4 portrait;margin:4mm 5mm}
+@media print{
+ html,body{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:#fff!important}
+ main,.layout,.workspace{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .report-page{width:100%!important;height:289mm!important;min-height:289mm!important;max-height:289mm!important;margin:0!important;padding:0!important;overflow:hidden!important;page-break-after:always!important;break-after:page!important}
+ .report-page:last-child{page-break-after:auto!important;break-after:auto!important}
+ .report{box-sizing:border-box!important;width:100%!important;max-width:none!important;height:289mm!important;min-height:289mm!important;max-height:289mm!important;margin:0!important;padding:4mm 5mm!important;border:0!important;box-shadow:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:0!important}
+ .report .rhead{padding:2mm 0 3mm!important;margin:0 0 1mm!important;border-bottom:3px double #000!important}
+ .report .schoolhead h2{font-size:21px!important;line-height:1.15!important}
+ .report .schoolhead h3{font-size:16px!important;line-height:1.2!important;margin:2px 0!important}
+ .report .schoolhead p{font-size:11px!important;line-height:1.2!important}
+ .report .ribbon{font-size:12px!important;padding:6px 28px!important;margin-top:5px!important}
+ .report .student-details{margin:0 0 2mm!important;padding:3mm 0 3mm!important;gap:2.2mm!important}
+ .report .detail-row{font-size:12px!important;line-height:1.35!important;gap:8px!important}
+ .report .detail-row>div{min-height:7mm!important}
+ .report .detail-row b{font-size:11.5px!important}
+ .report .fill{font-size:12px!important;line-height:1.3!important;min-height:5mm!important;padding:1px 3px!important}
+ .report .row-four{font-size:11.5px!important;padding-top:1mm!important}
+ .report .check-square{width:4mm!important;height:4mm!important;font-size:11px!important}
+ .report table.reporttable{width:100%!important;margin:2mm 0 3mm!important;font-size:11.5px!important;table-layout:fixed!important;border-collapse:collapse!important}
+ .report table.reporttable th,.report table.reporttable td{font-size:11.5px!important;line-height:1.2!important;padding:2.1mm 1mm!important;vertical-align:middle!important}
+ .report table.reporttable th{font-size:10.5px!important;line-height:1.15!important;font-weight:800!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+ .report table.reporttable th:nth-child(6){white-space:nowrap!important}
+ .report table.reporttable tfoot td{font-size:11.5px!important;font-weight:800!important}
+ .report .summary-lines{font-size:11px!important;line-height:1.35!important;gap:2mm!important;margin:1mm 0 2mm!important}
+ .report .summary-first{min-height:8mm!important;align-items:center!important}
+ .report .summary-lines>div:not(.summary-first){min-height:8mm!important;padding:1.5mm 1px!important}
+ .report .dotted-fill{min-height:5mm!important}
+ .report .report-footer{margin:2mm 0 0!important;gap:4mm!important;align-items:stretch!important}
+ .report .grading{font-size:10px!important;line-height:1.55!important}
+ .report .grading strong{font-size:11px!important;margin-bottom:2mm!important}
+ .report .grading-middle{padding-top:5mm!important}
+ .report .stamp{min-height:27mm!important;padding:3mm!important;font-size:11px!important}
+ .report .sign{margin-top:4mm!important;font-size:10px!important;gap:8mm!important}
+ .report .sign span{padding-top:2mm!important}
+}
 </style></head><body>${winContent}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
 $('school').oninput=()=>{db.school.name=$('school').value;save();if(!$('reportView').classList.contains('hidden')&&getPupil())$('reportHost').innerHTML=makeReport(getPupil())};
 $('address').oninput=()=>{db.school.address=$('address').value;save()};
