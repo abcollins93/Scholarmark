@@ -1110,7 +1110,7 @@ function applyBulkFeedback(){
 $('bulkAutoRemarks').onclick=autoFillBulkRemarks;$('bulkApplyFeedback').onclick=applyBulkFeedback;
 $('bulkSelectAll').onclick=()=>{$('bulkEditBody').querySelectorAll('[data-bulk-select]').forEach(x=>x.checked=true)};
 $('bulkDeselectAll').onclick=()=>{$('bulkEditBody').querySelectorAll('[data-bulk-select]').forEach(x=>x.checked=false)};
-function refreshRowAndRanks(){let arr=records();document.querySelectorAll('#sheetBody tr[data-pid]').forEach(tr=>{let p=arr.find(x=>x.id===tr.dataset.pid);if(!p)return;tr.querySelector('[data-sum]').textContent=sum(p)||'—';tr.querySelector('[data-avg]').textContent=completedCount(p)?average(p).toFixed(1)+'%':'—';tr.querySelector('[data-grade]').textContent=completedCount(p)?grade(average(p)):'—';tr.querySelector('[data-rank]').textContent=completedCount(p)?ordinal(rankOf(p,arr)):'—'})renderBulkEdit()}
+function refreshRowAndRanks(){let arr=records();document.querySelectorAll('#sheetBody tr[data-pid]').forEach(tr=>{let p=arr.find(x=>x.id===tr.dataset.pid);if(!p)return;tr.querySelector('[data-sum]').textContent=sum(p)||'—';tr.querySelector('[data-avg]').textContent=completedCount(p)?average(p).toFixed(1)+'%':'—';tr.querySelector('[data-grade]').textContent=completedCount(p)?grade(average(p)):'—';tr.querySelector('[data-rank]').textContent=completedCount(p)?ordinal(rankOf(p,arr)):'—'});renderBulkEdit()}
 function readImage(file,cb){if(!file)return;let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
 function getPupil(){return records().find(p=>p.id===activeId)}
 function syncAttendanceInputs(){let p=getPupil();$('attendance').value=p?.attendance??'';$('attendanceOut').value=p?.attendanceOut??'';syncFeedbackInputs()}
