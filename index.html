@@ -1070,7 +1070,7 @@ function readImage(file,cb){if(!file)return;let r=new FileReader();r.onload=()=>
 function getPupil(){return records().find(p=>p.id===activeId)}
 function syncAttendanceInputs(){let p=getPupil();$('attendance').value=p?.attendance??'';$('attendanceOut').value=p?.attendanceOut??''}
 function updateActiveAttendance(){let p=getPupil();if(!p&&records().length){activeId=records()[0].id;p=getPupil()}if(!p)return;p.attendance=$('attendance').value;p.attendanceOut=$('attendanceOut').value;save();if(!$('reportView').classList.contains('hidden'))$('reportHost').innerHTML=makeReport(p)}
-function fmtDate(v){if(!v)return '—';let m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '—';let year=+m[1],month=+m[2],day=+m[3];let monthName=new Date(Date.UTC(year,month-1,1)).toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});return ordinal(day)+' '+monthName+', '+year+'.'}
+function fmtDate(v){if(!v)return '—';let m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '—';let year=+m[1],month=+m[2],day=+m[3];let monthName=new Date(Date.UTC(year,month-1,1)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});return ordinal(day)+' '+monthName+', '+year+'.'}
 function makeReport(p){
  let subs=db.subjects[p.className]||[],arr=db.classes[[p.className,p.term,p.year].join('|')]||[],totC=0,totE=0,tot=0,n=0;
  const displayOrder=[['ENGLISH LANG.','ENGLISH'],['MATHEMATICS'],['HISTORY'],['INTEGRATED SCIENCE','SCIENCE'],['GHANAIAN LANGUAGE','TWI'],['CREATIVE ARTS'],['COMPUTING'],['R.M.E']];
@@ -1092,7 +1092,7 @@ function makeReport(p){
  return `<div class="report-page"><article class="report">
  <div class="rhead">${db.school.logo?`<img class="school-logo" src="${db.school.logo}" alt="School logo">`:``}<div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div>${p.photo?`<img class="pupil-photo" src="${p.photo}" alt="Learner passport photograph">`:`<span class="photo-spacer" aria-hidden="true"></span>`}<div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
-  <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
+  <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div><div><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(p.className||'')}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(p.vacation)}</span></div></div>
   <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(p.reopen)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
   <div class="detail-row row-four"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></div>
@@ -1291,6 +1291,49 @@ $('printAll').onclick=()=>{if(!records().length){alert('Add pupils first.');retu
  .report .sign-block{flex:0 1 42%!important;min-width:0!important}
  .report .sign-line{width:82%!important;margin-left:auto!important;margin-right:auto!important}
 }
+
+/* ===== Targeted academic-year, score-size and signature refinements ===== */
+.report .row-one{grid-template-columns:1.8fr .8fr 1.1fr!important}
+.report .row-one>div:first-child .fill{min-width:65%!important}
+.reporttable tbody td:nth-child(2),
+.reporttable tbody td:nth-child(3),
+.reporttable tbody td:nth-child(4),
+.reporttable tbody td:nth-child(5),
+.reporttable tbody td:nth-child(6),
+.reporttable tfoot td:nth-child(2),
+.reporttable tfoot td:nth-child(3),
+.reporttable tfoot td:nth-child(4),
+.reporttable tfoot td:nth-child(5),
+.reporttable tfoot td:nth-child(6){font-size:11px!important;font-weight:800!important;white-space:nowrap!important;overflow-wrap:normal!important}
+.reporttable tfoot td:first-child{font-size:inherit!important}
+.report .sign{justify-content:center!important;gap:30px!important}
+.report .sign-block{flex:0 1 42%!important;max-width:42%!important}
+.report .sign-line{width:82%!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:550px){
+ .report .row-one{grid-template-columns:1.5fr .7fr 1fr!important;gap:5px!important}
+ .report .row-one .fill{min-width:0!important}
+ .reporttable tbody td:nth-child(n+2):nth-child(-n+6),
+ .reporttable tfoot td:nth-child(n+2):nth-child(-n+6){font-size:8px!important}
+ .report .sign{gap:12px!important}
+ .report .sign-block{flex-basis:44%!important;max-width:44%!important}
+}
+@media print{
+ .report .row-one{grid-template-columns:1.8fr .8fr 1.1fr!important}
+ .reporttable tbody td:nth-child(2),
+ .reporttable tbody td:nth-child(3),
+ .reporttable tbody td:nth-child(4),
+ .reporttable tbody td:nth-child(5),
+ .reporttable tbody td:nth-child(6),
+ .reporttable tfoot td:nth-child(2),
+ .reporttable tfoot td:nth-child(3),
+ .reporttable tfoot td:nth-child(4),
+ .reporttable tfoot td:nth-child(5),
+ .reporttable tfoot td:nth-child(6){font-size:11px!important;font-weight:800!important;white-space:nowrap!important;overflow-wrap:normal!important}
+ .report .sign{justify-content:center!important;gap:30px!important}
+ .report .sign-block{flex:0 1 42%!important;max-width:42%!important}
+ .report .sign-line{width:82%!important;margin-left:auto!important;margin-right:auto!important}
+}
+
 </style></head><body>${winContent}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
 $('school').oninput=()=>{db.school.name=$('school').value;save();if(!$('reportView').classList.contains('hidden')&&getPupil())$('reportHost').innerHTML=makeReport(getPupil())};
 $('address').oninput=()=>{db.school.address=$('address').value;save()};
