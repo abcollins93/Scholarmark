@@ -1070,7 +1070,7 @@ function readImage(file,cb){if(!file)return;let r=new FileReader();r.onload=()=>
 function getPupil(){return records().find(p=>p.id===activeId)}
 function syncAttendanceInputs(){let p=getPupil();$('attendance').value=p?.attendance??'';$('attendanceOut').value=p?.attendanceOut??''}
 function updateActiveAttendance(){let p=getPupil();if(!p&&records().length){activeId=records()[0].id;p=getPupil()}if(!p)return;p.attendance=$('attendance').value;p.attendanceOut=$('attendanceOut').value;save();if(!$('reportView').classList.contains('hidden'))$('reportHost').innerHTML=makeReport(p)}
-function fmtDate(v){if(!v)return '—';let m=String(v).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!m)return '—';let year=+m[1],month=+m[2],day=+m[3];let monthName=new Date(Date.UTC(year,month-1,1)).toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});return `${ordinal(day)} ${monthName}, ${year}.`}
+function fmtDate(v){if(!v)return '—';let m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '—';let year=+m[1],month=+m[2],day=+m[3];let monthName=new Date(Date.UTC(year,month-1,1)).toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});return ordinal(day)+' '+monthName+', '+year+'.'}
 function makeReport(p){
  let subs=db.subjects[p.className]||[],arr=db.classes[[p.className,p.term,p.year].join('|')]||[],totC=0,totE=0,tot=0,n=0;
  const displayOrder=['ENGLISH LANG.','MATHEMATICS','HISTORY','INTEGRATED SCIENCE','GHANAIAN LANGUAGE','CREATIVE ARTS','COMPUTING','R.M.E'];
