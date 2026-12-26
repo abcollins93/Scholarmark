@@ -830,6 +830,69 @@ table.reporttable tfoot td{
   }
 }
 
+
+/* ===== Final targeted header prominence and selective table weights ===== */
+.report .rhead{
+ display:grid!important;
+ grid-template-columns:76px minmax(0,1fr) 78px auto!important;
+ grid-template-rows:auto!important;
+ gap:6px 10px!important;
+ align-items:center!important;
+ text-align:center!important;
+}
+.report .rhead>.school-logo{
+ grid-column:1!important;grid-row:1!important;
+ width:72px!important;height:72px!important;
+ object-fit:contain!important;justify-self:start!important;align-self:center!important;
+}
+.report .rhead>.schoolhead{
+ grid-column:2!important;grid-row:1!important;
+ min-width:0!important;width:100%!important;
+}
+.report .rhead>.pupil-photo{
+ grid-column:3!important;grid-row:1!important;
+ width:74px!important;height:90px!important;
+ object-fit:contain!important;object-position:center!important;
+ justify-self:center!important;align-self:center!important;
+}
+.report .rhead>.photo-spacer{
+ grid-column:3!important;grid-row:1!important;
+ width:74px!important;height:90px!important;display:block!important;
+}
+.report .rhead>.ribbon{
+ grid-column:4!important;grid-row:1!important;
+ justify-self:end!important;align-self:center!important;
+ width:max-content!important;max-width:100%!important;
+ margin:0!important;padding:5px 9px!important;
+ font-size:9px!important;letter-spacing:.5px!important;white-space:nowrap!important;
+}
+.report table.reporttable th{font-weight:800!important}
+.report table.reporttable tbody td{font-weight:400!important}
+.report table.reporttable tbody td.total-score,
+.report table.reporttable tbody td.grade-val{font-weight:800!important}
+.report table.reporttable tfoot td{font-weight:800!important}
+@media(max-width:550px){
+ .report .rhead{grid-template-columns:52px minmax(0,1fr) 56px auto!important;gap:4px 5px!important}
+ .report .rhead>.school-logo{width:50px!important;height:50px!important}
+ .report .rhead>.pupil-photo,.report .rhead>.photo-spacer{width:54px!important;height:68px!important}
+ .report .rhead>.ribbon{font-size:7px!important;padding:4px 5px!important;letter-spacing:0!important}
+}
+@media print{
+ .report .rhead{
+  grid-template-columns:68px minmax(0,1fr) 72px auto!important;
+  grid-template-rows:auto!important;gap:5px 8px!important;
+  padding:1.5mm 0 2mm!important;
+ }
+ .report .rhead>.school-logo{width:66px!important;height:66px!important}
+ .report .rhead>.pupil-photo,.report .rhead>.photo-spacer{width:68px!important;height:82px!important}
+ .report .rhead>.ribbon{font-size:9px!important;padding:5px 8px!important}
+ .report table.reporttable th{font-weight:800!important}
+ .report table.reporttable tbody td{font-weight:400!important}
+ .report table.reporttable tbody td.total-score,
+ .report table.reporttable tbody td.grade-val{font-weight:800!important}
+ .report table.reporttable tfoot td{font-weight:800!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
