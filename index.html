@@ -772,6 +772,64 @@ table.reporttable tfoot td{
   }
 }
 
+
+
+/* ===== Final requested visual polish: bold frame and expanded learner name ===== */
+.report{
+  box-sizing:border-box!important;
+  border:3px solid #111!important;
+  border-radius:8px!important;
+}
+.report .row-one>div:first-child{
+  display:flex!important;
+  flex:1.6 1 0!important;
+  min-width:0!important;
+}
+.report .row-one>div:first-child .fill{
+  display:block!important;
+  width:100%!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  letter-spacing:.25px!important;
+}
+.report .row-one>div:last-child{
+  flex:1 1 0!important;
+  min-width:0!important;
+}
+@media print{
+  .report{
+    box-sizing:border-box!important;
+    border:3px solid #111!important;
+    border-radius:8px!important;
+  }
+  .report .row-one>div:first-child{
+    display:flex!important;
+    flex:1.6 1 0!important;
+    min-width:0!important;
+  }
+  .report .row-one>div:first-child .fill{
+    display:block!important;
+    width:100%!important;
+    flex:1 1 0!important;
+    min-width:0!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:clip!important;
+    font-size:14.5px!important;
+    font-weight:900!important;
+    letter-spacing:.2px!important;
+  }
+  .report .row-one>div:last-child{
+    flex:1 1 0!important;
+    min-width:0!important;
+  }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
