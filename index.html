@@ -642,7 +642,64 @@ $('generateSelected').onclick=()=>{if(!activeId)activeId=records()[0]?.id;if(!ac
 $('pupilSelect').onchange=()=>{activeId=$('pupilSelect').value;syncAttendanceInputs();let p=getPupil();if(p)$('reportHost').innerHTML=makeReport(p)};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='report'){if(!activeId)activeId=records()[0]?.id;showReportTab()}else{$('reportView').classList.add('hidden');$('entryView').classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b))}});
 $('printOne').onclick=()=>window.print();
-$('printAll').onclick=()=>{if(!records().length){alert('Add pupils first.');return}let old=$('entryView').innerHTML,winContent=records().map(makeReport).join('');let w=window.open('','_blank');if(!w){alert('Allow pop-ups to print all reports.');return}w.document.write(`<!doctype html><html><head><title>Class terminal reports</title><style>${[...document.styleSheets].map(s=>{try{return [...s.cssRules].map(r=>r.cssText).join('')}catch(e){return ''}}).join('')}</style></head><body>${winContent}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
+$('printAll').onclick=()=>{if(!records().length){alert('Add pupils first.');return}let old=$('entryView').innerHTML,winContent=records().map(makeReport).join('');let w=window.open('','_blank');if(!w){alert('Allow pop-ups to print all reports.');return}w.document.write(`<!doctype html><html><head><title>Class terminal reports</title><style>${[...document.styleSheets].map(s=>{try{return [...s.cssRules].map(r=>r.cssText).join('')}catch(e){return ''}}).join('')}
+/* ===== Targeted report typography update: preserve layout and spacing ===== */
+.report .schoolhead h2{font-size:21px!important}
+.report .schoolhead h3{font-size:17px!important}
+.report .schoolhead p{font-size:13px!important}
+.report .ribbon{font-size:14px!important}
+.report .detail-row{font-size:13px!important}
+.report .detail-row b{font-size:12px!important}
+.report .fill{font-size:13px!important}
+.report .row-four{font-size:11px!important}
+.report .check-square{font-size:12px!important}
+.report table.reporttable td,
+.report table.reporttable tfoot td{font-size:12.5px!important;font-weight:700!important;line-height:1.18!important}
+.report table.reporttable th{font-size:8px!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
+.report table.reporttable th:nth-child(6){white-space:nowrap!important}
+.report .summary-lines{font-size:12.5px!important}
+.report .summary-lines b,.report .summary-lines strong{font-size:inherit!important}
+.report .grading{font-size:11px!important;line-height:1.35!important}
+.report .grading strong{font-size:12px!important}
+.report .stamp{font-size:12px!important}
+.report .sign{font-size:11px!important}
+@media(max-width:550px){
+ .report .schoolhead h2{font-size:15px!important}
+ .report .schoolhead h3{font-size:12px!important}
+ .report .schoolhead p{font-size:10px!important}
+ .report .ribbon{font-size:9px!important}
+ .report .detail-row{font-size:10px!important}
+ .report .detail-row b{font-size:9px!important}
+ .report .fill{font-size:10px!important}
+ .report table.reporttable td,.report table.reporttable tfoot td{font-size:9px!important}
+ .report table.reporttable th{font-size:6.8px!important;white-space:nowrap!important}
+ .report .summary-lines{font-size:9px!important}
+ .report .grading{font-size:8.8px!important}
+ .report .grading strong{font-size:9.5px!important}
+ .report .stamp{font-size:9.5px!important}
+ .report .sign{font-size:9px!important}
+}
+@media print{
+ .report .schoolhead h2{font-size:20px!important}
+ .report .schoolhead h3{font-size:16px!important}
+ .report .schoolhead p{font-size:12px!important}
+ .report .ribbon{font-size:12px!important}
+ .report .detail-row{font-size:11px!important}
+ .report .detail-row b{font-size:10px!important}
+ .report .fill{font-size:11px!important}
+ .report .row-four{font-size:10px!important}
+ .report table.reporttable td,
+ .report table.reporttable tfoot td{font-size:11.5px!important;line-height:1.12!important}
+ .report table.reporttable th{font-size:7.4px!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
+ .report table.reporttable th:nth-child(6){white-space:nowrap!important}
+ .report .summary-lines{font-size:11px!important}
+ .report .grading{font-size:10px!important;line-height:1.25!important}
+ .report .grading strong{font-size:10.5px!important}
+ .report .stamp{font-size:11px!important}
+ .report .sign{font-size:10px!important}
+}
+
+</style></head><body>${winContent}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
 $('school').oninput=()=>{db.school.name=$('school').value;save();if(!$('reportView').classList.contains('hidden')&&getPupil())$('reportHost').innerHTML=makeReport(getPupil())};
 $('address').oninput=()=>{db.school.address=$('address').value;save()};
 $('logoFile').onchange=e=>readImage(e.target.files[0],v=>{db.school.logo=v;save();if(getPupil())$('reportHost').innerHTML=makeReport(getPupil())});
