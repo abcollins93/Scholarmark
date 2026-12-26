@@ -1438,6 +1438,23 @@ $('printAll').onclick=()=>{if(!records().length){alert('Add pupils first.');retu
  .report .sign-line{width:62%!important}
 }
 
+
+/* ===== Feedback output: uppercase, regular-weight text only ===== */
+.report .summary-lines>div:nth-child(-n+3) .dotted-fill{
+ text-transform:uppercase!important;
+ font-weight:400!important;
+}
+.report table.reporttable tbody td:last-child{
+ text-transform:uppercase!important;
+ font-weight:400!important;
+}
+#bulkEditSection .bulk-row-editor input,
+#bulkEditSection .bulk-row-editor select,
+#bulkEditSection .bulk-preset-field input,
+#bulkEditSection .bulk-preset-field select{
+ text-transform:uppercase;
+ font-weight:400;
+}
 </style></head><body>${winContent}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
 $('school').oninput=()=>{db.school.name=$('school').value;save();if(!$('reportView').classList.contains('hidden')&&getPupil())$('reportHost').innerHTML=makeReport(getPupil())};
 $('address').oninput=()=>{db.school.address=$('address').value;save()};
