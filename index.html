@@ -735,6 +735,43 @@ table.reporttable tfoot td{
  .report .row-four{font-size:12px!important;line-height:1.45!important}
 }
 
+
+/* ===== Final print-border override: keep frame visible in generated A4 PDFs ===== */
+.report{
+  box-sizing:border-box!important;
+  border:1.5px solid #111!important;
+  border-radius:6px!important;
+}
+@page{size:A4 portrait;margin:5mm 6mm}
+@media print{
+  .report-page{
+    width:100%!important;
+    height:287mm!important;
+    min-height:287mm!important;
+    max-height:287mm!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    page-break-after:always!important;
+    break-after:page!important;
+  }
+  .report-page:last-child{page-break-after:auto!important;break-after:auto!important}
+  .report{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    height:287mm!important;
+    min-height:287mm!important;
+    max-height:287mm!important;
+    margin:0!important;
+    padding:4mm 5mm!important;
+    border:1.5px solid #111!important;
+    border-radius:6px!important;
+    box-shadow:none!important;
+    overflow:hidden!important;
+  }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
