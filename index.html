@@ -1203,13 +1203,27 @@ function openSharedReportPrint(pupils,title){
  w.document.open();
  w.document.write(`<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${styles}
  @media screen{body{margin:0;background:#fff}.report-page{margin:0 auto 12px}}
+ @page{size:A4 portrait;margin:8mm}
  @media print{
-  html,body{margin:0!important;padding:0!important;background:#fff!important}
-  body>.report-page{margin:0!important}
-  .report-card{break-after:page!important;page-break-after:always!important}
+  html,body{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;transform:none!important;background:#fff!important}
+  body{display:block!important}
+  body>.report-page,.report-page{display:block!important;box-sizing:border-box!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;float:none!important;transform:none!important;overflow:visible!important}
+  .report-card,.report-page>.report-card{display:block!important;box-sizing:border-box!important;flex:none!important;flex-shrink:0!important;grid-column:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;transform:none!important;break-after:page!important;page-break-after:always!important;break-inside:avoid!important;page-break-inside:avoid!important}
   .report-card:last-child{break-after:auto!important;page-break-after:auto!important}
+  .report-page .report-card{height:277mm!important;min-height:277mm!important;max-height:277mm!important;padding:5mm 6mm!important;overflow:hidden!important}
  }
- </style></head><body>${winContent}<script>window.onload=()=>{window.focus();window.print()}<\\/script></body></html>`);
+ 
+/* ===== Full-width A4 print layout: prevent report cards shrinking in popup preview ===== */
+@page{size:A4 portrait;margin:8mm}
+@media print{
+ html,body{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;transform:none!important}
+ body{display:block!important;}
+ body>.report-page,.report-page{display:block!important;box-sizing:border-box!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;float:none!important;transform:none!important;overflow:visible!important}
+ .report-card,.report-page>.report-card,.report-page>.report{display:block!important;box-sizing:border-box!important;flex:none!important;flex-shrink:0!important;grid-column:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;transform:none!important;break-after:page!important;page-break-after:always!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .report-card:last-child,.report-page:last-child .report-card:last-child{break-after:auto!important;page-break-after:auto!important}
+ .report-page .report-card{height:277mm!important;min-height:277mm!important;max-height:277mm!important;padding:5mm 6mm!important;overflow:hidden!important}
+}
+</style></head><body>${winContent}<script>window.onload=()=>{window.focus();window.print()}<\\/script></body></html>`);
  w.document.close();
 }
 $('printOne').onclick=()=>{const p=getPupil();if(p)openSharedReportPrint([p],'Individual terminal report')};
