@@ -1071,6 +1071,37 @@ table.reporttable tfoot td{
  #bulk-print-root .report .sign-block{flex:0 1 40%!important;max-width:40%!important}
  #bulk-print-root .report .sign-line{width:78%!important;margin-left:auto!important;margin-right:auto!important}
 }
+
+/* ===== Shared report-card typography and table breathing room ===== */
+.report-card{color:#111!important;font-size:1.025em!important;box-sizing:border-box!important;max-width:100%!important;overflow-x:hidden!important}
+.report-card .student-details,.report-card .detail-row,.report-card .detail-row>div{font-size:1.035em!important}
+.report-card table.reporttable{table-layout:fixed!important;width:100%!important;max-width:100%!important}
+.report-card table.reporttable th{font-size:1.035em!important;padding:8px 3px!important;color:#111!important}
+.report-card table.reporttable tbody td,.report-card table.reporttable tfoot td{font-size:1.08em!important;padding:8px 4px!important;color:#111!important}
+.report-card table.reporttable tbody td:first-child,.report-card table.reporttable tfoot td:first-child{font-size:1.16em!important;font-weight:500!important;letter-spacing:.05px!important}
+.report-card table.reporttable tbody tr,.report-card table.reporttable tfoot tr{height:auto!important;min-height:27px!important}
+.report-card .summary-lines,.report-card .summary-lines b,.report-card .summary-lines strong,.report-card .summary-lines span{font-size:1.045em!important}
+.report-card .summary-lines>div:not(.summary-first){line-height:1.24!important;white-space:nowrap!important}
+.report-card .grading,.report-card .grading strong,.report-card .grading div{font-size:1.035em!important;line-height:1.42!important}
+.report-card .sign,.report-card .sign b{font-size:1.035em!important}
+.report-card .attendance-value{color:#111!important;font-weight:400!important}
+.report-card .summary-lines .dotted-fill{color:#111!important;font-weight:400!important;text-transform:uppercase!important}
+.report-card table.reporttable tbody td:last-child{color:#111!important;font-weight:400!important;text-transform:uppercase!important}
+.report-card .redval,.report-card .total-score.redval,.report-card .bio-position{color:#b4232f!important;font-weight:700!important}
+@media print{
+ #bulk-print-root .report-card{font-size:1.015em!important;max-width:100%!important;overflow:hidden!important}
+ #bulk-print-root .report-card table.reporttable{table-layout:fixed!important;width:100%!important;max-width:100%!important}
+ #bulk-print-root .report-card table.reporttable th{font-size:1.015em!important;padding:7px 2px!important}
+ #bulk-print-root .report-card table.reporttable tbody td,#bulk-print-root .report-card table.reporttable tfoot td{font-size:1.055em!important;padding:7px 3px!important}
+ #bulk-print-root .report-card table.reporttable tbody td:first-child,#bulk-print-root .report-card table.reporttable tfoot td:first-child{font-size:1.12em!important;font-weight:500!important}
+ #bulk-print-root .report-card .student-details,#bulk-print-root .report-card .detail-row,#bulk-print-root .report-card .detail-row>div{font-size:1.02em!important}
+ #bulk-print-root .report-card .summary-lines,#bulk-print-root .report-card .summary-lines b,#bulk-print-root .report-card .summary-lines strong,#bulk-print-root .report-card .summary-lines span{font-size:1.025em!important}
+ #bulk-print-root .report-card .grading,#bulk-print-root .report-card .grading strong,#bulk-print-root .report-card .grading div,#bulk-print-root .report-card .sign,#bulk-print-root .report-card .sign b{font-size:1.02em!important}
+ #bulk-print-root .report-card .attendance-value{color:#111!important;font-weight:400!important}
+ #bulk-print-root .report-card .summary-lines .dotted-fill{color:#111!important;font-weight:400!important;text-transform:uppercase!important}
+ #bulk-print-root .report-card table.reporttable tbody td:last-child{color:#111!important;font-weight:400!important;text-transform:uppercase!important}
+ #bulk-print-root .report-card .redval,#bulk-print-root .report-card .total-score.redval,#bulk-print-root .report-card .bio-position{color:#b4232f!important;font-weight:700!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
