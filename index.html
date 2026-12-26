@@ -551,6 +551,94 @@ table.reporttable tfoot td{
  .report .sign{margin-top:9px!important}
 }
 
+
+/* ===== Targeted larger results table: bold, taller rows while preserving one-page A4 ===== */
+.report table.reporttable{
+  width:100%!important;
+  table-layout:fixed!important;
+  border-collapse:collapse!important;
+  margin:4px 0 5px!important;
+  font-size:14px!important;
+}
+.report table.reporttable th,
+.report table.reporttable td{
+  padding:11px 4px!important;
+  min-height:34px!important;
+  font-size:13.5px!important;
+  line-height:1.25!important;
+  font-weight:800!important;
+  vertical-align:middle!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+}
+.report table.reporttable th{
+  font-size:12px!important;
+  line-height:1.2!important;
+  font-weight:900!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+.report table.reporttable th:nth-child(6),
+.report table.reporttable td:nth-child(6){
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+}
+.report table.reporttable td:first-child,
+.report table.reporttable tfoot td:first-child{
+  font-weight:900!important;
+}
+.report table.reporttable tfoot td{
+  font-size:13.5px!important;
+  font-weight:900!important;
+}
+@media(max-width:550px){
+ .report table.reporttable th,.report table.reporttable td{
+  padding:6px 2px!important;font-size:9px!important;line-height:1.2!important
+ }
+ .report table.reporttable th{font-size:8.5px!important}
+}
+@media print{
+ .report{justify-content:space-between!important}
+ .report .student-details{margin-bottom:1mm!important;padding-top:2mm!important;padding-bottom:2mm!important;gap:1.5mm!important}
+ .report table.reporttable{
+  width:100%!important;
+  margin:1mm 0 1.5mm!important;
+  font-size:13px!important;
+  border:1.5px solid #000!important;
+ }
+ .report table.reporttable th,
+ .report table.reporttable td{
+  padding:2.7mm 1mm!important;
+  min-height:9mm!important;
+  font-size:13px!important;
+  line-height:1.22!important;
+  font-weight:800!important;
+  vertical-align:middle!important;
+  border:1.2px solid #000!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+ }
+ .report table.reporttable th{
+  padding-top:2.4mm!important;
+  padding-bottom:2.4mm!important;
+  font-size:11.5px!important;
+  line-height:1.18!important;
+  font-weight:900!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+ }
+ .report table.reporttable th:nth-child(6),
+ .report table.reporttable td:nth-child(6){white-space:nowrap!important;overflow-wrap:normal!important}
+ .report table.reporttable tfoot td{font-size:13px!important;font-weight:900!important}
+ .report .summary-lines{margin:0!important;gap:1.2mm!important}
+ .report .summary-first{min-height:6mm!important}
+ .report .summary-lines>div:not(.summary-first){min-height:6mm!important;padding:1mm 1px!important}
+ .report .report-footer{margin-top:1mm!important;gap:3mm!important}
+ .report .sign{margin-top:2.5mm!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
