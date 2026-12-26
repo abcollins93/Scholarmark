@@ -1036,6 +1036,15 @@ table.reporttable tfoot td{
  .no-print,header,main,.toolbar,.tabs,.notice{display:none!important}
  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
+
+/* Bulk feedback editor only: mobile-friendly student row tracking. */
+@media screen{
+ #bulkEditSection .bulk-edit-table tbody tr:nth-child(odd)>td{background:#ffffff!important}
+ #bulkEditSection .bulk-edit-table tbody tr:nth-child(even)>td{background:#f1f5f9!important}
+ #bulkEditSection .bulk-edit-table tbody tr:hover>td{background:#e0f2fe!important}
+ #bulkEditSection .bulk-edit-table tbody tr:focus-within>td{background:#dbeafe!important}
+ #bulkEditSection .bulk-edit-table td input[data-bulk-field="attendance"]{width:76px!important;min-width:76px!important;max-width:76px!important;text-align:center!important;font-variant-numeric:tabular-nums}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -1102,7 +1111,7 @@ table.reporttable tfoot td{
 <button type="button" class="btn" id="bulkApplyFeedback">Apply Same Conduct/Interest to Selected</button>
 </div>
 <div class="actions" style="margin:6px 0"><button type="button" class="btn soft" id="bulkSelectAll">Select All</button><button type="button" class="btn soft" id="bulkDeselectAll">Deselect All</button><span class="hint" id="bulkEditStatus" aria-live="polite"></span></div>
-<div class="tablewrap" style="max-height:560px;overflow:auto"><table class="sheet" style="min-width:1120px"><thead><tr><th>Select</th><th>No.</th><th>Student Name</th><th>Avg / Grade</th><th>Conduct</th><th>Interest</th><th>Class Teacher's Remarks</th></tr></thead><tbody id="bulkEditBody"></tbody></table></div>
+<div class="tablewrap" style="max-height:560px;overflow:auto"><table class="sheet bulk-edit-table" style="min-width:1120px"><thead><tr><th>Select</th><th>No.</th><th>Student Name</th><th>Avg / Grade</th><th>Attendance</th><th>Conduct</th><th>Interest</th><th>Class Teacher's Remarks</th></tr></thead><tbody id="bulkEditBody"></tbody></table></div>
 
 </section>
 <div class="tablewrap"><table class="sheet"><thead id="sheetHead"></thead><tbody id="sheetBody"></tbody></table></div>
@@ -1148,7 +1157,7 @@ function bulkPresetOptions(items,label){return '<option value="">'+label+'</opti
 function renderBulkEdit(){
  const arr=records(),section=$('bulkEditSection');if(!section)return;
  section.style.display=arr.length?'block':'none';if(!arr.length){$('bulkEditBody').innerHTML='';return}
- $('bulkEditBody').innerHTML=arr.map((p,i)=>{let has=completedCount(p)>0,avg=has?average(p):null,g=has?grade(avg):'—';return `<tr data-bulk-pid="${esc(p.id)}"><td><input type="checkbox" data-bulk-select aria-label="Select ${esc(p.name||'student')}"></td><td>${i+1}</td><td>${esc(p.name||'Unnamed student')}</td><td>${has?avg.toFixed(1)+'% / '+g:'— / —'}</td><td><div class="bulk-row-editor"><select data-bulk-preset-for="conduct" aria-label="Choose conduct preset">${bulkPresetOptions(BULK_CONDUCT_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="conduct" value="${esc(p.conduct||'')}" placeholder="Or type custom conduct"></div></td><td><div class="bulk-row-editor"><select data-bulk-preset-for="interest" aria-label="Choose interest preset">${bulkPresetOptions(BULK_INTEREST_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="interest" value="${esc(p.interest||'')}" placeholder="Or type custom interest"></div></td><td><div class="bulk-row-editor"><select data-bulk-preset-for="teacherRemark" aria-label="Choose remark preset">${bulkPresetOptions(BULK_REMARK_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="teacherRemark" value="${esc(p.teacherRemark||'')}" placeholder="Or type custom remark"></div></td></tr>`}).join('');
+ $('bulkEditBody').innerHTML=arr.map((p,i)=>{let has=completedCount(p)>0,avg=has?average(p):null,g=has?grade(avg):'—';return `<tr data-bulk-pid="${esc(p.id)}"><td><input type="checkbox" data-bulk-select aria-label="Select ${esc(p.name||'student')}"></td><td>${i+1}</td><td>${esc(p.name||'Unnamed student')}</td><td>${has?avg.toFixed(1)+'% / '+g:'— / —'}</td><td><input type="number" min="0" max="999" step="1" inputmode="numeric" data-bulk-field="attendance" value="${esc(p.attendance??'')}" aria-label="Attendance days for ${esc(p.name||'student')}" placeholder="Days"></td><td><div class="bulk-row-editor"><select data-bulk-preset-for="conduct" aria-label="Choose conduct preset">${bulkPresetOptions(BULK_CONDUCT_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="conduct" value="${esc(p.conduct||'')}" placeholder="Or type custom conduct"></div></td><td><div class="bulk-row-editor"><select data-bulk-preset-for="interest" aria-label="Choose interest preset">${bulkPresetOptions(BULK_INTEREST_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="interest" value="${esc(p.interest||'')}" placeholder="Or type custom interest"></div></td><td><div class="bulk-row-editor"><select data-bulk-preset-for="teacherRemark" aria-label="Choose remark preset">${bulkPresetOptions(BULK_REMARK_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="teacherRemark" value="${esc(p.teacherRemark||'')}" placeholder="Or type custom remark"></div></td></tr>`}).join('');
  $('bulkEditBody').querySelectorAll('tr[data-bulk-pid]').forEach(tr=>{let p=arr.find(x=>x.id===tr.dataset.bulkPid);tr.querySelectorAll('[data-bulk-field]').forEach(inp=>{inp.oninput=()=>{p[inp.dataset.bulkField]=inp.value;if(inp.dataset.bulkField==='teacherRemark')p.remarks=inp.value;const sel=tr.querySelector('[data-bulk-preset-for="'+inp.dataset.bulkField+'"]');if(sel)sel.value='';save();if(!$('reportView').classList.contains('hidden')&&activeId===p.id)$('reportHost').innerHTML=makeReport(p)};});tr.querySelectorAll('[data-bulk-preset-for]').forEach(sel=>sel.onchange=()=>{const inp=tr.querySelector('[data-bulk-field="'+sel.dataset.bulkPresetFor+'"]');if(inp&&sel.value){inp.value=sel.value;inp.dispatchEvent(new Event('input',{bubbles:true}));}});});
 }
 function refreshBulkFeedbackReports(){save();renderBulkEdit();if(!$('reportView').classList.contains('hidden')&&getPupil())$('reportHost').innerHTML=makeReport(getPupil())}
