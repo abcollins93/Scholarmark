@@ -1923,6 +1923,62 @@ table.reporttable tfoot td{
  }
 }
 
+
+/* Targeted bio-row alignment and compact class/year values */
+.report-card .row-four .not-promoted-label,
+#bulk-print-root .report-card .row-four .not-promoted-label{
+ justify-content:flex-start!important;
+ text-align:left!important;
+}
+.report-card .row-four .academic-year-inline,
+#bulk-print-root .report-card .row-four .academic-year-inline{
+ justify-content:flex-start!important;
+}
+.report-card .row-four .academic-year-inline .fill,
+#bulk-print-root .report-card .row-four .academic-year-inline .fill{
+ flex:0 0 auto!important;
+ width:auto!important;
+ min-width:0!important;
+ max-width:max-content!important;
+ padding-left:2px!important;
+ padding-right:2px!important;
+ text-align:left!important;
+}
+.report-card .row-two>div:first-child .fill,
+#bulk-print-root .report-card .row-two>div:first-child .fill{
+ flex:0 0 auto!important;
+ width:auto!important;
+ min-width:0!important;
+ max-width:100%!important;
+ font-size:13.5px!important;
+ font-weight:700!important;
+ line-height:1.2!important;
+ white-space:nowrap!important;
+ overflow:visible!important;
+ text-overflow:clip!important;
+}
+@media print{
+ #bulk-print-root .report-card .row-four .not-promoted-label{
+  justify-content:flex-start!important;
+  text-align:left!important;
+ }
+ #bulk-print-root .report-card .row-four .academic-year-inline .fill{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:max-content!important;
+ }
+ #bulk-print-root .report-card .row-two>div:first-child .fill{
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:13.5px!important;
+  font-weight:700!important;
+  white-space:nowrap!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
