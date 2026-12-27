@@ -1967,6 +1967,7 @@ function makeReport(p){
  const hasPupilPhoto=typeof p.photo==='string'&&p.photo.trim().length>0;
  const headerSlots=(hasSchoolLogo?'has-logo':'no-logo')+' '+(hasPupilPhoto?'has-photo':'no-photo');
  const vacationValue=p.vacationDate||p.vacation||'',nextTermValue=p.nextTermDate||p.reopen||'';
+ const reportClassName=String(p.className||'').trim().replace(/^BS\s*/i,'Basic ');
  const conductValue=p.conduct??'',interestValue=p.interest??'',teacherRemarkValue=p.remarks||p.teacherRemark||'',headRemarkValue=p.headTeacherRemarks||p.headRemark||'';
  let subs=db.subjects[p.className]||[],arr=db.classes[[p.className,p.term,p.year].join('|')]||[],totC=0,totE=0,tot=0,n=0;
  const displayOrder=[['ENGLISH LANG.','ENGLISH'],['MATHEMATICS'],['HISTORY'],['INTEGRATED SCIENCE','SCIENCE'],['GHANAIAN LANGUAGE','TWI'],['CREATIVE ARTS'],['COMPUTING'],['R.M.E']];
@@ -1989,7 +1990,7 @@ function makeReport(p){
  <div class="rhead ${headerSlots}">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="School logo" onerror="this.remove();this.closest('.rhead').classList.remove('has-logo');this.closest('.rhead').classList.add('no-logo')">`:``}<div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div>${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="Learner passport photograph" onerror="this.remove();this.closest('.rhead').classList.remove('has-photo');this.closest('.rhead').classList.add('no-photo')">`:``}<div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
-  <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(p.className||'')}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
+  <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(reportClassName)}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
   <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(nextTermValue)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
   <div class="detail-row row-four"><span class="not-promoted-label"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></span><span class="academic-year-inline"><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></span></div>
  </section>
