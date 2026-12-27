@@ -1980,6 +1980,88 @@ table.reporttable tfoot td{
 }
 
 
+
+/* Lower-section breathing room, signature and stamp refinements (shared individual + bulk renderer) */
+/* A little more room for remarks without changing report-page geometry */
+.report-card .summary-lines .summary-first{
+ line-height:1.22!important;
+ margin-bottom:1px!important;
+}
+.report-card .summary-lines>div:not(.summary-first){
+ line-height:1.28!important;
+ padding-top:1px!important;
+ padding-bottom:1px!important;
+}
+.report-card .sign-line{
+ width:100%!important;
+ max-width:180px!important;
+ height:0!important;
+ border:0!important;
+ border-bottom:1.1px dotted #64748B!important;
+}
+.report-card .sign-block:first-child .sign-line{
+ margin-left:0!important;
+ margin-right:auto!important;
+}
+.report-card .sign-block:last-child .sign-line{
+ margin-left:auto!important;
+ margin-right:0!important;
+}
+.report-card .grading,
+.report-card .grading strong,
+.report-card .grading div{
+ color:#1e293b!important;
+ line-height:1.45!important;
+ letter-spacing:.01em!important;
+}
+.report-card .stamp.stamp-box{
+ border:1.25px solid #C49A3A!important;
+ background-color:#F8FAFC!important;
+}
+.report-card .stamp.stamp-box::after{
+ border:1px dashed #94a3b8!important;
+}
+@media print{
+ .report-card .summary-lines .summary-first{
+  line-height:1.22!important;
+  margin-bottom:1px!important;
+ }
+ .report-card .summary-lines>div:not(.summary-first){
+  line-height:1.28!important;
+  padding-top:1px!important;
+  padding-bottom:1px!important;
+ }
+ .report-card .sign-line{
+  max-width:180px!important;
+  border:0!important;
+  border-bottom:1.1px dotted #64748B!important;
+ }
+ .report-card .grading,
+ .report-card .grading strong,
+ .report-card .grading div{
+  color:#1e293b!important;
+  line-height:1.45!important;
+  letter-spacing:.01em!important;
+ }
+ .report-card .stamp.stamp-box{
+  border:1.25px solid #C49A3A!important;
+  background-color:#F8FAFC!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+ .report-card .stamp.stamp-box::after{
+  border:1px dashed #94a3b8!important;
+ }
+ #bulk-print-root .report-card .summary-lines .summary-first{line-height:1.22!important;margin-bottom:1px!important}
+ #bulk-print-root .report-card .summary-lines>div:not(.summary-first){line-height:1.28!important;padding-top:1px!important;padding-bottom:1px!important}
+ #bulk-print-root .report-card .sign-line{max-width:180px!important;border:0!important;border-bottom:1.1px dotted #64748B!important}
+ #bulk-print-root .report-card .grading,
+ #bulk-print-root .report-card .grading strong,
+ #bulk-print-root .report-card .grading div{color:#1e293b!important;line-height:1.45!important;letter-spacing:.01em!important}
+ #bulk-print-root .report-card .stamp.stamp-box{border:1.25px solid #C49A3A!important;background-color:#F8FAFC!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ #bulk-print-root .report-card .stamp.stamp-box::after{border:1px dashed #94a3b8!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
