@@ -1509,6 +1509,110 @@ table.reporttable tfoot td{
  }
 }
 
+
+/* Shared bio-data right-edge lock and single dotted value rules (screen + individual/bulk A4) */
+.report-card .row-one>div:last-child,
+.report-card .row-two>div:last-child,
+.report-card .row-three>div:last-child{
+ display:flex!important;
+ justify-self:end!important;
+ align-items:baseline!important;
+ justify-content:flex-end!important;
+ width:100%!important;
+ min-width:0!important;
+ text-align:right!important;
+ white-space:nowrap!important;
+ gap:5px!important;
+}
+.report-card .row-four .academic-year-inline{
+ display:flex!important;
+ justify-self:end!important;
+ align-items:baseline!important;
+ justify-content:flex-end!important;
+ width:auto!important;
+ max-width:100%!important;
+ min-width:0!important;
+ margin-left:auto!important;
+ text-align:right!important;
+ white-space:nowrap!important;
+ flex:0 0 auto!important;
+}
+.report-card .row-one>div:last-child .fill,
+.report-card .row-two>div:last-child .fill,
+.report-card .row-three>div:last-child .fill,
+.report-card .row-four .academic-year-inline .fill{
+ display:inline-block!important;
+ flex:0 1 auto!important;
+ min-width:0!important;
+ max-width:100%!important;
+ white-space:nowrap!important;
+ overflow:visible!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ text-align:right!important;
+ border:0!important;
+ border-bottom:1px dotted #111827!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ text-decoration:none!important;
+ background:none!important;
+}
+.report-card .row-one>div:last-child .fill::before,
+.report-card .row-one>div:last-child .fill::after,
+.report-card .row-two>div:last-child .fill::before,
+.report-card .row-two>div:last-child .fill::after,
+.report-card .row-three>div:last-child .fill::before,
+.report-card .row-three>div:last-child .fill::after,
+.report-card .row-four .academic-year-inline .fill::before,
+.report-card .row-four .academic-year-inline .fill::after{
+ content:none!important;
+ display:none!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+@media print{
+ #bulk-print-root .report-card .row-one>div:last-child,
+ #bulk-print-root .report-card .row-two>div:last-child,
+ #bulk-print-root .report-card .row-three>div:last-child{
+  display:flex!important;
+  justify-self:end!important;
+  justify-content:flex-end!important;
+  width:100%!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+ }
+ #bulk-print-root .report-card .row-four .academic-year-inline{
+  display:flex!important;
+  justify-self:end!important;
+  justify-content:flex-end!important;
+  width:auto!important;
+  margin-left:auto!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+ }
+ #bulk-print-root .report-card .row-one>div:last-child .fill,
+ #bulk-print-root .report-card .row-two>div:last-child .fill,
+ #bulk-print-root .report-card .row-three>div:last-child .fill,
+ #bulk-print-root .report-card .row-four .academic-year-inline .fill{
+  border:0!important;
+  border-bottom:1px dotted #111827!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+ }
+ #bulk-print-root .report-card .row-one>div:last-child .fill::before,
+ #bulk-print-root .report-card .row-one>div:last-child .fill::after,
+ #bulk-print-root .report-card .row-two>div:last-child .fill::before,
+ #bulk-print-root .report-card .row-two>div:last-child .fill::after,
+ #bulk-print-root .report-card .row-three>div:last-child .fill::before,
+ #bulk-print-root .report-card .row-three>div:last-child .fill::after,
+ #bulk-print-root .report-card .row-four .academic-year-inline .fill::before,
+ #bulk-print-root .report-card .row-four .academic-year-inline .fill::after{
+  content:none!important;
+  display:none!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
