@@ -1815,6 +1815,114 @@ table.reporttable tfoot td{
  }
 }
 
+
+/* Targeted report-card refinements: row-four order, checkbox, attendance and name */
+.report-card .row-four{
+ display:grid!important;
+ grid-template-columns:minmax(0,66%) minmax(0,34%)!important;
+ align-items:center!important;
+ gap:6px!important;
+ width:100%!important;
+}
+.report-card .row-four .academic-year-inline{
+ grid-column:1!important;
+ justify-self:stretch!important;
+ display:flex!important;
+ align-items:baseline!important;
+ justify-content:flex-start!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ margin:0!important;
+ text-align:left!important;
+ white-space:nowrap!important;
+}
+.report-card .row-four .not-promoted-label{
+ grid-column:2!important;
+ justify-self:stretch!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-end!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ gap:6px!important;
+ white-space:nowrap!important;
+}
+.report-card .row-four .check-square{
+ display:inline-grid!important;
+ flex:0 0 17px!important;
+ width:17px!important;
+ min-width:17px!important;
+ height:17px!important;
+ min-height:17px!important;
+ margin-left:1px!important;
+ font-size:12px!important;
+ line-height:1!important;
+ vertical-align:middle!important;
+}
+.report-card .summary-first .attendance-value,
+.report-card .summary-first .attendance-value.redval{
+ color:#b91c1c!important;
+ font-weight:800!important;
+}
+.report-card .row-one>div:first-child .fill{
+ font-size:15px!important;
+ font-weight:800!important;
+ line-height:1.35!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ text-overflow:clip!important;
+}
+@media print{
+ #bulk-print-root .report-card .row-four{
+  display:grid!important;
+  grid-template-columns:minmax(0,66%) minmax(0,34%)!important;
+  align-items:center!important;
+ }
+ #bulk-print-root .report-card .row-four .academic-year-inline{
+  grid-column:1!important;
+  justify-self:stretch!important;
+  display:flex!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  text-align:left!important;
+  white-space:nowrap!important;
+ }
+ #bulk-print-root .report-card .row-four .not-promoted-label{
+  grid-column:2!important;
+  justify-self:stretch!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  width:100%!important;
+  margin:0!important;
+  gap:6px!important;
+  white-space:nowrap!important;
+ }
+ #bulk-print-root .report-card .row-four .check-square{
+  flex:0 0 17px!important;
+  width:17px!important;
+  min-width:17px!important;
+  height:17px!important;
+  min-height:17px!important;
+ }
+ #bulk-print-root .report-card .summary-first .attendance-value,
+ #bulk-print-root .report-card .summary-first .attendance-value.redval{
+  color:#b91c1c!important;
+  font-weight:800!important;
+ }
+ #bulk-print-root .report-card .row-one>div:first-child .fill{
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -1992,7 +2100,7 @@ function makeReport(p){
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(reportClassName)}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
   <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(nextTermValue)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
-  <div class="detail-row row-four"><span class="not-promoted-label"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></span><span class="academic-year-inline"><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></span></div>
+  <div class="detail-row row-four"><span class="academic-year-inline"><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></span><span class="not-promoted-label"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></span></div>
  </section>
  <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
  <section class="summary-lines">
