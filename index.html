@@ -1752,6 +1752,69 @@ table.reporttable tfoot td{
  }
 }
 
+
+/* Targeted bio-data refinement: align roll and position on one shared guide */
+.report-card .row-two,
+.report-card .row-three,
+#bulk-print-root .report-card .row-two,
+#bulk-print-root .report-card .row-three{
+ grid-template-columns:minmax(0,45%) minmax(0,21%) minmax(0,34%)!important;
+}
+.report-card .row-two>div:first-child,
+.report-card .row-two>div:nth-child(2),
+.report-card .row-three>div:first-child,
+.report-card .row-three>div:nth-child(2),
+#bulk-print-root .report-card .row-two>div:first-child,
+#bulk-print-root .report-card .row-two>div:nth-child(2),
+#bulk-print-root .report-card .row-three>div:first-child,
+#bulk-print-root .report-card .row-three>div:nth-child(2){
+ display:flex!important;
+ align-items:baseline!important;
+ justify-content:flex-start!important;
+ min-width:0!important;
+ white-space:nowrap!important;
+ gap:3px!important;
+}
+.report-card .row-two>div:first-child .fill,
+.report-card .row-three>div:first-child .fill,
+#bulk-print-root .report-card .row-two>div:first-child .fill,
+#bulk-print-root .report-card .row-three>div:first-child .fill{
+ flex:1 1 0!important;
+ width:0!important;
+ min-width:0!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+}
+.report-card .row-two>div:nth-child(2) .fill,
+#bulk-print-root .report-card .row-two>div:nth-child(2) .fill{
+ flex:0 0 25px!important;
+ width:25px!important;
+ min-width:25px!important;
+ max-width:25px!important;
+ padding-left:1px!important;
+ padding-right:0!important;
+ white-space:nowrap!important;
+}
+.report-card .row-three>div:first-child>b,
+.report-card .row-two>div:nth-child(2)>b,
+.report-card .row-three>div:nth-child(2)>b,
+#bulk-print-root .report-card .row-three>div:first-child>b,
+#bulk-print-root .report-card .row-two>div:nth-child(2)>b,
+#bulk-print-root .report-card .row-three>div:nth-child(2)>b{
+ flex:0 0 auto!important;
+ white-space:nowrap!important;
+}
+.report-card .row-three>div:nth-child(2),
+#bulk-print-root .report-card .row-three>div:nth-child(2){
+ padding-left:0!important;
+}
+@media print{
+ #bulk-print-root .report-card .row-two,
+ #bulk-print-root .report-card .row-three{
+  grid-template-columns:minmax(0,45%) minmax(0,21%) minmax(0,34%)!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
