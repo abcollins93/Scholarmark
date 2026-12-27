@@ -2301,6 +2301,30 @@ table.reporttable tfoot td{
  }
 }
 
+
+/* Give the full NUMBER ON ROLL label its own wider shared bio-data track. */
+.report-card .row-two,
+#bulk-print-root .report-card .row-two{
+ grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.5fr)!important;
+}
+.report-card .row-two>div,
+#bulk-print-root .report-card .row-two>div{
+ min-width:0!important;
+}
+.report-card .row-two>div:nth-child(2) b,
+#bulk-print-root .report-card .row-two>div:nth-child(2) b{
+ white-space:nowrap!important;
+}
+@media print{
+ .report-card .row-two,
+ #bulk-print-root .report-card .row-two{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.5fr)!important;
+ }
+ .report-card .row-two>div:nth-child(2) b,
+ #bulk-print-root .report-card .row-two>div:nth-child(2) b{
+  white-space:nowrap!important;
+ }
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -2476,11 +2500,11 @@ function makeReport(p){
  <div class="rhead ${headerSlots}">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="School logo" onerror="this.remove();this.closest('.rhead').classList.remove('has-logo');this.closest('.rhead').classList.add('no-logo')">`:``}<div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div>${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="Learner passport photograph" onerror="this.remove();this.closest('.rhead').classList.remove('has-photo');this.closest('.rhead').classList.add('no-photo')">`:``}<div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
-  <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(reportClassName)}</span></div><div><b>NO. ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
+  <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(reportClassName)}</span></div><div><b>NUMBER ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
   <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(nextTermValue)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
   <div class="detail-row row-four"><span class="academic-year-inline"><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></span><span class="not-promoted-label"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></span></div>
  </section>
- <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
+ <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM<br>SCORE (50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
  <section class="summary-lines">
   <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval dotted-summary-value">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):''}</strong> <span class="attendance-out-label">out of:</span> <strong class="attendance-out-value dotted-summary-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):''}</strong></span><span><b>Position:</b> <strong class="dotted-summary-value summary-position-value"></strong></span><span><b>Promoted to:</b> <span class="dotted-summary-value promoted-summary-value">${esc(promotedText||'')}</span></span></div>
   <div><b>Conduct:</b> <span class="dotted-fill">${esc(conductValue)}</span></div>
