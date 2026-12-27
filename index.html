@@ -1167,6 +1167,57 @@ table.reporttable tfoot td{
  .report-card table.reporttable tbody td,.report-card table.reporttable tfoot td{padding-top:9px!important;padding-bottom:9px!important}
  #bulk-print-root .report-card table.reporttable tbody td,#bulk-print-root .report-card table.reporttable tfoot td{padding-top:8px!important;padding-bottom:8px!important}
 }
+
+
+/* Final shared report-card dotted fill and signature alignment (screen + individual/bulk A4) */
+.report-card .sign{
+ display:flex!important;
+ justify-content:space-between!important;
+ align-items:flex-end!important;
+ gap:12px!important;
+ width:100%!important;
+}
+.report-card .sign-block{
+ flex:0 1 38%!important;
+ width:38%!important;
+ min-width:0!important;
+ text-align:left!important;
+}
+.report-card .sign-block:first-child{margin-right:auto!important;text-align:left!important}
+.report-card .sign-block:last-child{margin-left:auto!important;text-align:right!important}
+.report-card .sign-line{
+ display:block!important;
+ width:100%!important;
+ max-width:150px!important;
+ height:0!important;
+ border:0!important;
+ border-bottom:1.25px dotted #111827!important;
+ margin:0 0 4px!important;
+}
+.report-card .sign-block:last-child .sign-line{margin-left:auto!important;margin-right:0!important}
+.report-card .sign-block b{display:block!important;text-align:inherit!important}
+.report-card .summary-first .dotted-summary-value{
+ display:inline-block!important;
+ min-width:34px!important;
+ height:1.15em!important;
+ line-height:1.1!important;
+ border-bottom:1px dotted #111827!important;
+ color:#111!important;
+ font-weight:400!important;
+ text-decoration:none!important;
+}
+.report-card .summary-first .attendance-value,
+.report-card .summary-first .attendance-out-value,
+.report-card .summary-first .redval{color:#111!important}
+.report-card .summary-first .promoted-summary-value{min-width:70px!important}
+@media print{
+ #bulk-print-root .report-card .sign{justify-content:space-between!important;gap:12px!important}
+ #bulk-print-root .report-card .sign-block{flex:0 1 38%!important;width:38%!important;text-align:left!important}
+ #bulk-print-root .report-card .sign-block:last-child{text-align:right!important}
+ #bulk-print-root .report-card .sign-line{border:0!important;border-bottom:1.25px dotted #111827!important}
+ #bulk-print-root .report-card .sign-block:last-child .sign-line{margin-left:auto!important;margin-right:0!important}
+ #bulk-print-root .report-card .summary-first .dotted-summary-value{border-bottom:1px dotted #111827!important;color:#111!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -1476,54 +1527,3 @@ load();$('school').value=db.school?.name||$('school').value;$('address').value=d
 function renderAll(){renderChips();renderSheet();save()}
 renderAll();syncAttendanceInputs();
 </script></body></html>
-
-
-/* Final shared report-card dotted fill and signature alignment (screen + individual/bulk A4) */
-.report-card .sign{
- display:flex!important;
- justify-content:space-between!important;
- align-items:flex-end!important;
- gap:12px!important;
- width:100%!important;
-}
-.report-card .sign-block{
- flex:0 1 38%!important;
- width:38%!important;
- min-width:0!important;
- text-align:left!important;
-}
-.report-card .sign-block:first-child{margin-right:auto!important;text-align:left!important}
-.report-card .sign-block:last-child{margin-left:auto!important;text-align:right!important}
-.report-card .sign-line{
- display:block!important;
- width:100%!important;
- max-width:150px!important;
- height:0!important;
- border:0!important;
- border-bottom:1.25px dotted #111827!important;
- margin:0 0 4px!important;
-}
-.report-card .sign-block:last-child .sign-line{margin-left:auto!important;margin-right:0!important}
-.report-card .sign-block b{display:block!important;text-align:inherit!important}
-.report-card .summary-first .dotted-summary-value{
- display:inline-block!important;
- min-width:34px!important;
- height:1.15em!important;
- line-height:1.1!important;
- border-bottom:1px dotted #111827!important;
- color:#111!important;
- font-weight:400!important;
- text-decoration:none!important;
-}
-.report-card .summary-first .attendance-value,
-.report-card .summary-first .attendance-out-value,
-.report-card .summary-first .redval{color:#111!important}
-.report-card .summary-first .promoted-summary-value{min-width:70px!important}
-@media print{
- #bulk-print-root .report-card .sign{justify-content:space-between!important;gap:12px!important}
- #bulk-print-root .report-card .sign-block{flex:0 1 38%!important;width:38%!important;text-align:left!important}
- #bulk-print-root .report-card .sign-block:last-child{text-align:right!important}
- #bulk-print-root .report-card .sign-line{border:0!important;border-bottom:1.25px dotted #111827!important}
- #bulk-print-root .report-card .sign-block:last-child .sign-line{margin-left:auto!important;margin-right:0!important}
- #bulk-print-root .report-card .summary-first .dotted-summary-value{border-bottom:1px dotted #111827!important;color:#111!important}
-}
