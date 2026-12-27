@@ -1466,6 +1466,49 @@ table.reporttable tfoot td{
  }
 }
 
+
+/* Institutional stamp-box finish: visual-only treatment; preserve footer grid geometry */
+.report-card .stamp.stamp-box{
+ position:relative!important;
+ isolation:isolate!important;
+ border:1.25px solid #334155!important;
+ border-radius:6px!important;
+ background-color:#f8fafc!important;
+ color:#64748b!important;
+ font-size:9px!important;
+ font-weight:500!important;
+ text-transform:uppercase!important;
+ letter-spacing:0.08em!important;
+ text-align:center!important;
+ display:grid!important;
+ place-items:center!important;
+ padding:7px!important;
+}
+.report-card .stamp.stamp-box::after{
+ content:""!important;
+ position:absolute!important;
+ inset:4px!important;
+ border:1px dashed #94a3b8!important;
+ border-radius:4px!important;
+ pointer-events:none!important;
+ z-index:-1!important;
+}
+@media print{
+ .report-card .stamp.stamp-box,
+ #bulk-print-root .report-card .stamp.stamp-box{
+  background-color:#f8fafc!important;
+  color:#64748b!important;
+  border-color:#334155!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+ .report-card .stamp.stamp-box::after,
+ #bulk-print-root .report-card .stamp.stamp-box::after{
+  border:1px dashed #94a3b8!important;
+  border-radius:4px!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -1656,7 +1699,7 @@ function makeReport(p){
  <footer class="report-footer">
   <div class="grading"><strong>GRADING SYSTEM:</strong><div>1. 80-100 % - Highest</div><div>2. 75-79 % - Higher</div><div>3. 70-74 % - Higher</div><div>4. 65-69 % - High Average</div><div>5. 60-64 % - Average</div></div>
   <div class="grading grading-middle"><div>6. 50-59 % - Low Average</div><div>7. 45-49 % - Low</div><div>8. 40-44 % - Lower</div><div>9. 1-39 % - Lowest</div></div>
-  <div class="stamp">SCHOOL STAMP</div>
+  <div class="stamp stamp-box">SCHOOL STAMP</div>
  </footer>
  </article></div>`;
 }
