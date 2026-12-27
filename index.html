@@ -2172,6 +2172,97 @@ table.reporttable tfoot td{
  #bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
 }
 
+
+
+/* Final shared report-card header sizing: individual and bulk ISO A4 */
+.report-card .rhead,
+#bulk-print-root .report-card .rhead{
+ display:grid!important;
+ grid-template-columns:minmax(98px,auto) minmax(0,1fr) minmax(98px,auto)!important;
+ grid-template-areas:"crest heading photo" "ribbon ribbon ribbon"!important;
+ grid-template-rows:auto auto!important;
+ align-items:center!important;
+ justify-items:stretch!important;
+ width:100%!important;
+ min-width:0!important;
+}
+.report-card .rhead .school-logo,
+#bulk-print-root .report-card .rhead .school-logo{
+ grid-area:crest!important;
+ justify-self:start!important;
+ align-self:center!important;
+ width:86px!important;
+ height:86px!important;
+ max-width:100%!important;
+ aspect-ratio:1/1!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+}
+.report-card .rhead .schoolhead,
+#bulk-print-root .report-card .rhead .schoolhead{
+ grid-area:heading!important;
+ grid-column:2!important;
+ justify-self:center!important;
+ align-self:center!important;
+ width:100%!important;
+ min-width:0!important;
+ text-align:center!important;
+}
+.report-card .rhead .pupil-photo,
+#bulk-print-root .report-card .rhead .pupil-photo{
+ grid-area:photo!important;
+ justify-self:end!important;
+ align-self:center!important;
+ width:80px!important;
+ height:98px!important;
+ max-width:100%!important;
+ object-fit:cover!important;
+ object-position:top center!important;
+ border-radius:4px!important;
+ border:1px solid #172B4D!important;
+ box-sizing:border-box!important;
+}
+.report-card .rhead .ribbon,
+#bulk-print-root .report-card .rhead .ribbon{
+ grid-area:ribbon!important;
+ grid-column:1/-1!important;
+ justify-self:center!important;
+ align-self:center!important;
+ margin-inline:auto!important;
+ text-align:center!important;
+}
+.report-card .rhead.no-logo .school-logo,
+.report-card .rhead.no-photo .pupil-photo,
+#bulk-print-root .report-card .rhead.no-logo .school-logo,
+#bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
+@media print{
+ .report-card .rhead,
+ #bulk-print-root .report-card .rhead{
+  grid-template-columns:minmax(98px,auto) minmax(0,1fr) minmax(98px,auto)!important;
+  grid-template-areas:"crest heading photo" "ribbon ribbon ribbon"!important;
+  grid-template-rows:auto auto!important;
+ }
+ .report-card .rhead .school-logo,
+ #bulk-print-root .report-card .rhead .school-logo{width:86px!important;height:86px!important;object-fit:contain!important}
+ .report-card .rhead .pupil-photo,
+ #bulk-print-root .report-card .rhead .pupil-photo{
+  width:80px!important;height:98px!important;object-fit:cover!important;
+  object-position:top center!important;border:1px solid #172B4D!important;border-radius:4px!important;
+ }
+ .report-card .rhead .schoolhead,
+ #bulk-print-root .report-card .rhead .schoolhead{grid-column:2!important;justify-self:center!important;text-align:center!important}
+ .report-card .rhead .ribbon,
+ #bulk-print-root .report-card .rhead .ribbon{grid-column:1/-1!important;justify-self:center!important;margin-inline:auto!important}
+ .report-card .rhead.no-logo .school-logo,
+ .report-card .rhead.no-photo .pupil-photo,
+ #bulk-print-root .report-card .rhead.no-logo .school-logo,
+ #bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
