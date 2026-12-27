@@ -1342,6 +1342,48 @@ table.reporttable tfoot td{
  }
 }
 
+
+
+/* Enforce one clean dotted rule per summary value in screen and print */
+.report-card .summary-first .dotted-summary-value{
+ border:0!important;
+ border-bottom:1px dotted #111827!important;
+ border-bottom-style:dotted!important;
+ text-decoration:none!important;
+ box-shadow:none!important;
+ outline:0!important;
+ background-image:none!important;
+}
+.report-card .summary-first .dotted-summary-value::before,
+.report-card .summary-first .dotted-summary-value::after{
+ content:none!important;
+ display:none!important;
+ border:0!important;
+ background:none!important;
+ box-shadow:none!important;
+}
+.report-card .summary-first .summary-position-value{min-width:34px!important}
+@media print{
+ #bulk-print-root .report-card .summary-first .dotted-summary-value{
+  border:0!important;
+  border-bottom:1px dotted #111827!important;
+  border-bottom-style:dotted!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  outline:0!important;
+  background-image:none!important;
+ }
+ #bulk-print-root .report-card .summary-first .dotted-summary-value::before,
+ #bulk-print-root .report-card .summary-first .dotted-summary-value::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+ }
+ #bulk-print-root .report-card .summary-first .summary-position-value{min-width:34px!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -1522,7 +1564,7 @@ function makeReport(p){
  </section>
  <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
  <section class="summary-lines">
-  <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval dotted-summary-value">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):'________'}</strong> <span class="attendance-out-label">out of:</span> <strong class="attendance-out-value dotted-summary-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):'________'}</strong></span><span><b>Position:</b> <strong class="redval dotted-summary-value">—</strong></span><span><b>Promoted to:</b> <span class="dotted-summary-value promoted-summary-value">${esc(promotedText||'____________')}</span></span></div>
+  <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval dotted-summary-value">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):'________'}</strong> <span class="attendance-out-label">out of:</span> <strong class="attendance-out-value dotted-summary-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):'________'}</strong></span><span><b>Position:</b> <strong class="dotted-summary-value summary-position-value"></strong></span><span><b>Promoted to:</b> <span class="dotted-summary-value promoted-summary-value">${esc(promotedText||'____________')}</span></span></div>
   <div><b>Conduct:</b> <span class="dotted-fill">${esc(conductValue)}</span></div>
   <div><b>Interest:</b> <span class="dotted-fill">${esc(interestValue)}</span></div>
   <div><b>Class Teacher's Remarks:</b> <span class="dotted-fill">${esc(teacherRemarkValue)}</span></div>
