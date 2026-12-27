@@ -2422,6 +2422,41 @@ table.reporttable tfoot td{
  #bulk-print-root .report-card table.reporttable tfoot td.redval,
  #bulk-print-root .report-card table.reporttable tfoot td.total-score.redval{color:#B91C1C!important}
 }
+
+
+/* Targeted label-weight and uppercase-date refinements for shared individual/bulk reports. */
+.report-card .student-details .detail-row b{font-weight:400!important}
+.report-card .student-details .row-three>div:nth-child(2) b,
+.report-card .student-details .row-three>div:nth-child(2) .bio-position{font-weight:800!important}
+.report-card .student-details .row-one>div:first-child .fill{font-weight:800!important}
+.report-card .summary-lines b,
+.report-card .summary-first b,
+.report-card .summary-first strong,
+.report-card .sign .sign-block b{font-weight:400!important}
+.report-card .row-two>div:last-child .fill,
+.report-card .row-three>div:first-child .fill{text-transform:uppercase!important}
+@media print{
+ .report-card .student-details .detail-row b,
+ #bulk-print-root .report-card .student-details .detail-row b{font-weight:400!important}
+ .report-card .student-details .row-three>div:nth-child(2) b,
+ .report-card .student-details .row-three>div:nth-child(2) .bio-position,
+ #bulk-print-root .report-card .student-details .row-three>div:nth-child(2) b,
+ #bulk-print-root .report-card .student-details .row-three>div:nth-child(2) .bio-position{font-weight:800!important}
+ .report-card .student-details .row-one>div:first-child .fill,
+ #bulk-print-root .report-card .student-details .row-one>div:first-child .fill{font-weight:800!important}
+ .report-card .summary-lines b,
+ .report-card .summary-first b,
+ .report-card .summary-first strong,
+ .report-card .sign .sign-block b,
+ #bulk-print-root .report-card .summary-lines b,
+ #bulk-print-root .report-card .summary-first b,
+ #bulk-print-root .report-card .summary-first strong,
+ #bulk-print-root .report-card .sign .sign-block b{font-weight:400!important}
+ .report-card .row-two>div:last-child .fill,
+ .report-card .row-three>div:first-child .fill,
+ #bulk-print-root .report-card .row-two>div:last-child .fill,
+ #bulk-print-root .report-card .row-three>div:first-child .fill{text-transform:uppercase!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
