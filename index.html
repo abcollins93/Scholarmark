@@ -2365,6 +2365,63 @@ table.reporttable tfoot td{
 }
 
 
+
+
+/* Targeted report emphasis: numeric score cells, institutional header, student name and SUBJECT heading. */
+.report-card .rhead .schoolhead h2{font-size:20.5px!important}
+.report-card .rhead .schoolhead h3{font-size:16px!important}
+.report-card .rhead .schoolhead p{font-size:11.5px!important}
+.report-card .rhead .ribbon{font-size:12.5px!important}
+.report-card .student-details .row-one>div:first-child,
+.report-card .student-details .row-one>div:first-child b,
+.report-card .student-details .row-one>div:first-child .fill{
+ font-size:1.16em!important;
+ white-space:nowrap!important;
+ min-width:0!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+}
+.report-card table.reporttable thead th:first-child{text-align:center!important}
+.report-card table.reporttable tbody td:nth-child(n+2):nth-child(-n+6),
+.report-card table.reporttable tfoot td:nth-child(n+2):nth-child(-n+6){
+ font-size:1.24em!important;
+ font-variant-numeric:tabular-nums!important;
+}
+.report-card table.reporttable tbody td.redval,
+.report-card table.reporttable tfoot td.redval,
+.report-card table.reporttable tfoot td.total-score.redval{color:#B91C1C!important}
+@media print{
+ .report-card .rhead .schoolhead h2,
+ #bulk-print-root .report-card .rhead .schoolhead h2{font-size:20.5px!important}
+ .report-card .rhead .schoolhead h3,
+ #bulk-print-root .report-card .rhead .schoolhead h3{font-size:16px!important}
+ .report-card .rhead .schoolhead p,
+ #bulk-print-root .report-card .rhead .schoolhead p{font-size:11.5px!important}
+ .report-card .rhead .ribbon,
+ #bulk-print-root .report-card .rhead .ribbon{font-size:12.5px!important}
+ .report-card .student-details .row-one>div:first-child,
+ .report-card .student-details .row-one>div:first-child b,
+ .report-card .student-details .row-one>div:first-child .fill,
+ #bulk-print-root .report-card .student-details .row-one>div:first-child,
+ #bulk-print-root .report-card .student-details .row-one>div:first-child b,
+ #bulk-print-root .report-card .student-details .row-one>div:first-child .fill{
+  font-size:1.16em!important;white-space:nowrap!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ .report-card table.reporttable thead th:first-child,
+ #bulk-print-root .report-card table.reporttable thead th:first-child{text-align:center!important}
+ .report-card table.reporttable tbody td:nth-child(n+2):nth-child(-n+6),
+ .report-card table.reporttable tfoot td:nth-child(n+2):nth-child(-n+6),
+ #bulk-print-root .report-card table.reporttable tbody td:nth-child(n+2):nth-child(-n+6),
+ #bulk-print-root .report-card table.reporttable tfoot td:nth-child(n+2):nth-child(-n+6){
+  font-size:1.2em!important;font-variant-numeric:tabular-nums!important;
+ }
+ .report-card table.reporttable tbody td.redval,
+ .report-card table.reporttable tfoot td.redval,
+ .report-card table.reporttable tfoot td.total-score.redval,
+ #bulk-print-root .report-card table.reporttable tbody td.redval,
+ #bulk-print-root .report-card table.reporttable tfoot td.redval,
+ #bulk-print-root .report-card table.reporttable tfoot td.total-score.redval{color:#B91C1C!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
