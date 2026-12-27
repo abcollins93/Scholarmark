@@ -2325,6 +2325,42 @@ table.reporttable tfoot td{
   white-space:nowrap!important;
  }
 }
+
+/* Match EXAM SCORE header rhythm and center NUMBER ON ROLL in the open middle span. */
+.report-card .reporttable th:nth-child(3),
+#bulk-print-root .report-card .reporttable th:nth-child(3){
+ white-space:normal!important;
+ line-height:1.15!important;
+ text-align:center!important;
+}
+.report-card .row-two,
+#bulk-print-root .report-card .row-two{
+ grid-template-columns:max-content minmax(0,1fr) max-content!important;
+}
+.report-card .row-two>div:nth-child(2),
+#bulk-print-root .report-card .row-two>div:nth-child(2){
+ justify-self:center!important;
+ text-align:center!important;
+ white-space:nowrap!important;
+}
+@media print{
+ .report-card .reporttable th:nth-child(3),
+ #bulk-print-root .report-card .reporttable th:nth-child(3){
+  white-space:normal!important;
+  line-height:1.15!important;
+  text-align:center!important;
+ }
+ .report-card .row-two,
+ #bulk-print-root .report-card .row-two{
+  grid-template-columns:max-content minmax(0,1fr) max-content!important;
+ }
+ .report-card .row-two>div:nth-child(2),
+ #bulk-print-root .report-card .row-two>div:nth-child(2){
+  justify-self:center!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+ }
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -2504,7 +2540,7 @@ function makeReport(p){
   <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(nextTermValue)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
   <div class="detail-row row-four"><span class="academic-year-inline"><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></span><span class="not-promoted-label"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></span></div>
  </section>
- <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM<br>SCORE (50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
+ <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM<br>SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
  <section class="summary-lines">
   <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval dotted-summary-value">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):''}</strong> <span class="attendance-out-label">out of:</span> <strong class="attendance-out-value dotted-summary-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):''}</strong></span><span><b>Position:</b> <strong class="dotted-summary-value summary-position-value"></strong></span><span><b>Promoted to:</b> <span class="dotted-summary-value promoted-summary-value">${esc(promotedText||'')}</span></span></div>
   <div><b>Conduct:</b> <span class="dotted-fill">${esc(conductValue)}</span></div>
