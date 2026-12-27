@@ -1347,7 +1347,7 @@ function makeReport(p){
  </section>
  <table class="reporttable"><thead><tr><th>SUBJECT</th><th>CLASS SCORE<br>(50%)</th><th>EXAM SCORE<br>(50%)</th><th>TOTAL SCORE<br>(100%)</th><th>GRADE</th><th>POSITION</th><th>CLASS TEACHER'S REMARKS</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td>TOTAL</td><td>${totC}</td><td>${totE}</td><td class="total-score redval">${tot}</td><td class="grade-val">—</td><td class="redval">—</td><td></td></tr></tfoot></table>
  <section class="summary-lines">
-  <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):'________'}</strong> <span class="attendance-out-label">out of:</span> <strong class="attendance-out-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):'________'}</strong></span><span><b>Position:</b> <strong class="redval">—</strong></span><span><b>Promoted to:</b> ${esc(promotedText||'____________')}</span></div>
+  <div class="summary-first"><span><b>Attendance:</b> <strong class="attendance-value redval dotted-summary-value">${p.attendance!==''&&p.attendance!==undefined&&p.attendance!==null?esc(p.attendance):'________'}</strong> <span class="attendance-out-label">out of:</span> <strong class="attendance-out-value dotted-summary-value">${p.attendanceOut!==''&&p.attendanceOut!==undefined&&p.attendanceOut!==null?esc(p.attendanceOut):'________'}</strong></span><span><b>Position:</b> <strong class="redval dotted-summary-value">—</strong></span><span><b>Promoted to:</b> <span class="dotted-summary-value promoted-summary-value">${esc(promotedText||'____________')}</span></span></div>
   <div><b>Conduct:</b> <span class="dotted-fill">${esc(conductValue)}</span></div>
   <div><b>Interest:</b> <span class="dotted-fill">${esc(interestValue)}</span></div>
   <div><b>Class Teacher's Remarks:</b> <span class="dotted-fill">${esc(teacherRemarkValue)}</span></div>
@@ -1476,3 +1476,54 @@ load();$('school').value=db.school?.name||$('school').value;$('address').value=d
 function renderAll(){renderChips();renderSheet();save()}
 renderAll();syncAttendanceInputs();
 </script></body></html>
+
+
+/* Final shared report-card dotted fill and signature alignment (screen + individual/bulk A4) */
+.report-card .sign{
+ display:flex!important;
+ justify-content:space-between!important;
+ align-items:flex-end!important;
+ gap:12px!important;
+ width:100%!important;
+}
+.report-card .sign-block{
+ flex:0 1 38%!important;
+ width:38%!important;
+ min-width:0!important;
+ text-align:left!important;
+}
+.report-card .sign-block:first-child{margin-right:auto!important;text-align:left!important}
+.report-card .sign-block:last-child{margin-left:auto!important;text-align:right!important}
+.report-card .sign-line{
+ display:block!important;
+ width:100%!important;
+ max-width:150px!important;
+ height:0!important;
+ border:0!important;
+ border-bottom:1.25px dotted #111827!important;
+ margin:0 0 4px!important;
+}
+.report-card .sign-block:last-child .sign-line{margin-left:auto!important;margin-right:0!important}
+.report-card .sign-block b{display:block!important;text-align:inherit!important}
+.report-card .summary-first .dotted-summary-value{
+ display:inline-block!important;
+ min-width:34px!important;
+ height:1.15em!important;
+ line-height:1.1!important;
+ border-bottom:1px dotted #111827!important;
+ color:#111!important;
+ font-weight:400!important;
+ text-decoration:none!important;
+}
+.report-card .summary-first .attendance-value,
+.report-card .summary-first .attendance-out-value,
+.report-card .summary-first .redval{color:#111!important}
+.report-card .summary-first .promoted-summary-value{min-width:70px!important}
+@media print{
+ #bulk-print-root .report-card .sign{justify-content:space-between!important;gap:12px!important}
+ #bulk-print-root .report-card .sign-block{flex:0 1 38%!important;width:38%!important;text-align:left!important}
+ #bulk-print-root .report-card .sign-block:last-child{text-align:right!important}
+ #bulk-print-root .report-card .sign-line{border:0!important;border-bottom:1.25px dotted #111827!important}
+ #bulk-print-root .report-card .sign-block:last-child .sign-line{margin-left:auto!important;margin-right:0!important}
+ #bulk-print-root .report-card .summary-first .dotted-summary-value{border-bottom:1px dotted #111827!important;color:#111!important}
+}
