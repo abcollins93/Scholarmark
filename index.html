@@ -1613,6 +1613,145 @@ table.reporttable tfoot td{
  }
 }
 
+
+/* Shared bio-data right-column guide: one fixed track for all right-side labels */
+.report-card .row-one,
+.report-card .row-two,
+.report-card .row-three,
+#bulk-print-root .report-card .row-one,
+#bulk-print-root .report-card .row-two,
+#bulk-print-root .report-card .row-three{
+ grid-template-columns:minmax(0,1fr) minmax(0,34%)!important;
+}
+.report-card .row-two,
+.report-card .row-three,
+#bulk-print-root .report-card .row-two,
+#bulk-print-root .report-card .row-three{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,34%)!important;
+}
+.report-card .row-one>div:last-child,
+.report-card .row-two>div:last-child,
+.report-card .row-three>div:last-child,
+#bulk-print-root .report-card .row-one>div:last-child,
+#bulk-print-root .report-card .row-two>div:last-child,
+#bulk-print-root .report-card .row-three>div:last-child{
+ display:flex!important;
+ justify-self:stretch!important;
+ align-items:baseline!important;
+ justify-content:flex-start!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ text-align:left!important;
+ white-space:nowrap!important;
+ gap:5px!important;
+}
+.report-card .row-four .academic-year-inline,
+#bulk-print-root .report-card .row-four .academic-year-inline{
+ display:flex!important;
+ align-items:baseline!important;
+ justify-content:flex-start!important;
+ flex:0 0 34%!important;
+ width:34%!important;
+ min-width:0!important;
+ max-width:34%!important;
+ margin-left:auto!important;
+ text-align:left!important;
+ white-space:nowrap!important;
+ gap:5px!important;
+}
+.report-card .row-one>div:last-child>b,
+.report-card .row-two>div:last-child>b,
+.report-card .row-three>div:last-child>b,
+.report-card .row-four .academic-year-inline>b,
+#bulk-print-root .report-card .row-one>div:last-child>b,
+#bulk-print-root .report-card .row-two>div:last-child>b,
+#bulk-print-root .report-card .row-three>div:last-child>b,
+#bulk-print-root .report-card .row-four .academic-year-inline>b{
+ flex:0 0 auto!important;
+ white-space:nowrap!important;
+ text-align:left!important;
+}
+.report-card .row-one>div:last-child .fill,
+.report-card .row-two>div:last-child .fill,
+.report-card .row-three>div:last-child .fill,
+.report-card .row-four .academic-year-inline .fill,
+#bulk-print-root .report-card .row-one>div:last-child .fill,
+#bulk-print-root .report-card .row-two>div:last-child .fill,
+#bulk-print-root .report-card .row-three>div:last-child .fill,
+#bulk-print-root .report-card .row-four .academic-year-inline .fill{
+ display:block!important;
+ flex:1 1 0!important;
+ width:0!important;
+ min-width:0!important;
+ max-width:none!important;
+ margin:0!important;
+ padding-left:2px!important;
+ padding-right:0!important;
+ text-align:left!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ border:0!important;
+ border-bottom:1px dotted #111827!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ text-decoration:none!important;
+ background:none!important;
+}
+.report-card .row-one>div:last-child .fill::before,
+.report-card .row-one>div:last-child .fill::after,
+.report-card .row-two>div:last-child .fill::before,
+.report-card .row-two>div:last-child .fill::after,
+.report-card .row-three>div:last-child .fill::before,
+.report-card .row-three>div:last-child .fill::after,
+.report-card .row-four .academic-year-inline .fill::before,
+.report-card .row-four .academic-year-inline .fill::after,
+#bulk-print-root .report-card .row-one>div:last-child .fill::before,
+#bulk-print-root .report-card .row-one>div:last-child .fill::after,
+#bulk-print-root .report-card .row-two>div:last-child .fill::before,
+#bulk-print-root .report-card .row-two>div:last-child .fill::after,
+#bulk-print-root .report-card .row-three>div:last-child .fill::before,
+#bulk-print-root .report-card .row-three>div:last-child .fill::after,
+#bulk-print-root .report-card .row-four .academic-year-inline .fill::before,
+#bulk-print-root .report-card .row-four .academic-year-inline .fill::after{
+ content:none!important;
+ display:none!important;
+}
+@media(max-width:550px){
+ .report-card .row-one,
+ .report-card .row-two,
+ .report-card .row-three{
+  grid-template-columns:minmax(0,1fr) minmax(0,42%)!important;
+ }
+ .report-card .row-two,
+ .report-card .row-three{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,42%)!important;
+ }
+ .report-card .row-four .academic-year-inline{
+  flex-basis:42%!important;
+  width:42%!important;
+  max-width:42%!important;
+ }
+}
+@media print{
+ #bulk-print-root .report-card .row-one,
+ #bulk-print-root .report-card .row-two,
+ #bulk-print-root .report-card .row-three{
+  grid-template-columns:minmax(0,1fr) minmax(0,34%)!important;
+ }
+ #bulk-print-root .report-card .row-two,
+ #bulk-print-root .report-card .row-three{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,34%)!important;
+ }
+ #bulk-print-root .report-card .row-four .academic-year-inline{
+  flex-basis:34%!important;
+  width:34%!important;
+  max-width:34%!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
