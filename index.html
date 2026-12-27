@@ -2129,6 +2129,49 @@ table.reporttable tfoot td{
  #bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
 }
 
+
+/* Symmetric 88px report header columns with centered school identity and title */
+.report-card .rhead,
+#bulk-print-root .report-card .rhead{
+ display:grid!important;
+ grid-template-columns:88px minmax(0,1fr) 88px!important;
+ grid-template-areas:"crest heading photo" "ribbon ribbon ribbon"!important;
+ align-items:center!important;
+ justify-items:stretch!important;
+ width:100%!important;
+}
+.report-card .rhead .school-logo,
+#bulk-print-root .report-card .rhead .school-logo{
+ grid-area:crest!important;justify-self:start!important;align-self:center!important;
+ width:80px!important;max-width:100%!important;object-fit:contain!important;
+}
+.report-card .rhead .schoolhead,
+#bulk-print-root .report-card .rhead .schoolhead{
+ grid-area:heading!important;grid-column:2!important;justify-self:center!important;
+ align-self:center!important;width:100%!important;min-width:0!important;text-align:center!important;
+}
+.report-card .rhead .pupil-photo,
+#bulk-print-root .report-card .rhead .pupil-photo{
+ grid-area:photo!important;justify-self:end!important;align-self:center!important;
+ width:80px!important;max-width:100%!important;
+}
+.report-card .rhead .ribbon,
+#bulk-print-root .report-card .rhead .ribbon{
+ grid-area:ribbon!important;grid-column:1/-1!important;justify-self:center!important;
+ align-self:center!important;margin-inline:auto!important;text-align:center!important;
+}
+.report-card .rhead.no-logo .school-logo,
+.report-card .rhead.no-photo .pupil-photo,
+#bulk-print-root .report-card .rhead.no-logo .school-logo,
+#bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
+@media print{
+ #bulk-print-root .report-card .rhead{grid-template-columns:88px minmax(0,1fr) 88px!important;grid-template-areas:"crest heading photo" "ribbon ribbon ribbon"!important}
+ #bulk-print-root .report-card .rhead .schoolhead{grid-column:2!important;justify-self:center!important;text-align:center!important}
+ #bulk-print-root .report-card .rhead .ribbon{grid-column:1/-1!important;justify-self:center!important;margin-inline:auto!important}
+ #bulk-print-root .report-card .rhead.no-logo .school-logo,
+ #bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
