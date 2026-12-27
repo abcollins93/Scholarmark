@@ -2492,6 +2492,23 @@ table.reporttable tfoot td{
  .report-card table.reporttable tbody td:first-child,
  #bulk-print-root .report-card table.reporttable tbody td:first-child{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important}
 }
+
+/* Final shared report POSITION column breathing room; adjacent remarks width rebalanced. */
+.report-card table.reporttable th:nth-child(6),
+.report-card table.reporttable td:nth-child(6){
+ width:11%!important;padding-left:5px!important;padding-right:5px!important;text-align:center!important;white-space:nowrap!important;
+}
+.report-card table.reporttable th:nth-child(7){width:15%!important}
+@media print{
+ .report-card table.reporttable th:nth-child(6),
+ .report-card table.reporttable td:nth-child(6),
+ #bulk-print-root .report-card table.reporttable th:nth-child(6),
+ #bulk-print-root .report-card table.reporttable td:nth-child(6){
+  width:11%!important;padding-left:5px!important;padding-right:5px!important;text-align:center!important;white-space:nowrap!important;
+ }
+ .report-card table.reporttable th:nth-child(7),
+ #bulk-print-root .report-card table.reporttable th:nth-child(7){width:15%!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
