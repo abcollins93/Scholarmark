@@ -2457,6 +2457,41 @@ table.reporttable tfoot td{
  #bulk-print-root .report-card .row-two>div:last-child .fill,
  #bulk-print-root .report-card .row-three>div:first-child .fill{text-transform:uppercase!important}
 }
+
+
+/* Display-only subject naming and fixed-width subject column for shared report exports. */
+.report-card table.reporttable{table-layout:fixed!important}
+.report-card table.reporttable th:first-child,
+.report-card table.reporttable td:first-child{width:24%!important}
+.report-card table.reporttable th:nth-child(2),
+.report-card table.reporttable th:nth-child(3),
+.report-card table.reporttable th:nth-child(4){width:11%!important}
+.report-card table.reporttable th:nth-child(5){width:6%!important}
+.report-card table.reporttable th:nth-child(6){width:7%!important}
+.report-card table.reporttable th:nth-child(7){width:19%!important}
+.report-card table.reporttable tbody td:first-child{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important}
+@media print{
+ .report-card table.reporttable,
+ #bulk-print-root .report-card table.reporttable{table-layout:fixed!important}
+ .report-card table.reporttable th:first-child,
+ .report-card table.reporttable td:first-child,
+ #bulk-print-root .report-card table.reporttable th:first-child,
+ #bulk-print-root .report-card table.reporttable td:first-child{width:24%!important}
+ .report-card table.reporttable th:nth-child(2),
+ .report-card table.reporttable th:nth-child(3),
+ .report-card table.reporttable th:nth-child(4),
+ #bulk-print-root .report-card table.reporttable th:nth-child(2),
+ #bulk-print-root .report-card table.reporttable th:nth-child(3),
+ #bulk-print-root .report-card table.reporttable th:nth-child(4){width:11%!important}
+ .report-card table.reporttable th:nth-child(5),
+ #bulk-print-root .report-card table.reporttable th:nth-child(5){width:6%!important}
+ .report-card table.reporttable th:nth-child(6),
+ #bulk-print-root .report-card table.reporttable th:nth-child(6){width:7%!important}
+ .report-card table.reporttable th:nth-child(7),
+ #bulk-print-root .report-card table.reporttable th:nth-child(7){width:19%!important}
+ .report-card table.reporttable tbody td:first-child,
+ #bulk-print-root .report-card table.reporttable tbody td:first-child{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:normal!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -2604,6 +2639,8 @@ function clearFeedbackField(field,key){let p=getPupil();if(!p)return;p[key]='';$
 function suggestTeacherRemark(){let p=getPupil();if(!p){$('remarkSuggestionStatus').textContent='Select or add a pupil first.';return}let count=completedCount(p);if(!count){$('remarkSuggestionStatus').textContent='Enter complete marks for at least one subject first.';return}let avg=average(p),g=grade(avg),text=remarkForAverage(avg);p.teacherRemark=text;$('teacherRemarkText').value=text;$('teacherRemarkPreset').value=text;save();$('remarkSuggestionStatus').textContent='Suggested for average '+avg.toFixed(1)+'% (Grade '+g+'). You can edit this remark.';if(!$('reportView').classList.contains('hidden'))$('reportHost').innerHTML=makeReport(p)}
 function updateActiveAttendance(){let p=getPupil();if(!p&&records().length){activeId=records()[0].id;p=getPupil()}if(!p)return;p.attendance=$('attendance').value;p.attendanceOut=$('attendanceOut').value;save();if(!$('reportView').classList.contains('hidden'))$('reportHost').innerHTML=makeReport(p)}
 function fmtDate(v){if(!v)return '—';let m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return '—';let year=+m[1],month=+m[2],day=+m[3];let monthName=new Date(Date.UTC(year,month-1,1)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});return ordinal(day)+' '+monthName+', '+year+'.'}
+const SUBJECT_DISPLAY_MAP=Object.freeze({'SCIENCE':'INTEGRATED SCIENCE','TWI':'GHANAIAN LANGUAGE','ENGLISH':'ENGLISH LANGUAGE','ENGLISH LANG.':'ENGLISH LANGUAGE'});
+function formatSubjectDisplay(subject){const key=String(subject??'').toUpperCase().replace(/\\./g,'').replace(/\\s+/g,' ').trim();return SUBJECT_DISPLAY_MAP[key]||String(subject??'')}
 function makeReport(p){
  const hasSchoolLogo=typeof db.school.logo==='string'&&db.school.logo.trim().length>0;
  const hasPupilPhoto=typeof p.photo==='string'&&p.photo.trim().length>0;
@@ -2622,7 +2659,7 @@ function makeReport(p){
   let s=subs.find(x=>canonical(x)===canonical(label))||label,m=p.marks?.[s]||{},has=m.classScore!==''&&m.classScore!==undefined&&m.examScore!==''&&m.examScore!==undefined,c=+m.classScore||0,e=+m.examScore||0,t=c+e;
   let subScores=arr.filter(x=>x.marks?.[s]&&x.marks[s].classScore!==''&&x.marks[s].examScore!=='').map(x=>(+x.marks[s].classScore||0)+(+x.marks[s].examScore||0)).sort((a,b)=>b-a);
   let pos=has?ordinal(subScores.indexOf(t)+1):'—';
-  return `<tr><td>${esc(label)}</td><td>${has?c:'—'}</td><td>${has?e:'—'}</td><td class="total-score redval">${has?t:'—'}</td><td class="grade-val">${has?grade(t):'—'}</td><td class="redval position-val">${pos}</td><td>${has?gradeRemark(t):''}</td></tr>`;
+  return `<tr><td>${esc(formatSubjectDisplay(label))}</td><td>${has?c:'—'}</td><td>${has?e:'—'}</td><td class="total-score redval">${has?t:'—'}</td><td class="grade-val">${has?grade(t):'—'}</td><td class="redval position-val">${pos}</td><td>${has?gradeRemark(t):''}</td></tr>`;
  }).join('');
  let avg=n?tot/n:0,clsPos=rankOf(p,arr),rollCount=arr.length;
  let promotion=String(p.promotion||'').toLowerCase();
