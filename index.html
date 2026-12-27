@@ -1155,6 +1155,18 @@ table.reporttable tfoot td{
  #bulk-print-root .report-card .rhead .ribbon{grid-column:1/-1!important;justify-self:center!important;margin:10px auto 8px!important}
  #bulk-print-root .report-card .rhead.no-logo .school-logo,#bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
 }
+
+/* Signature row follows Head Teacher remarks, before the grading/stamp footer */
+.report-card .sign{display:flex!important;justify-content:space-around!important;align-items:flex-end!important;gap:28px!important;width:100%!important;margin:7px auto 10px!important}
+.report-card .sign-block{flex:0 1 38%!important;min-width:0!important;text-align:center!important}
+.report-card .sign-line{display:block!important;width:72%!important;max-width:150px!important;margin:0 auto 4px!important}
+@media print{
+ #bulk-print-root .report-card .sign{display:flex!important;justify-content:space-around!important;align-items:flex-end!important;gap:24px!important;margin:6px auto 9px!important}
+ #bulk-print-root .report-card .sign-block{flex:0 1 38%!important;min-width:0!important;text-align:center!important}
+ #bulk-print-root .report-card .sign-line{width:72%!important;max-width:150px!important;margin:0 auto 4px!important}
+ .report-card table.reporttable tbody td,.report-card table.reporttable tfoot td{padding-top:9px!important;padding-bottom:9px!important}
+ #bulk-print-root .report-card table.reporttable tbody td,#bulk-print-root .report-card table.reporttable tfoot td{padding-top:8px!important;padding-bottom:8px!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -1341,12 +1353,12 @@ function makeReport(p){
   <div><b>Class Teacher's Remarks:</b> <span class="dotted-fill">${esc(teacherRemarkValue)}</span></div>
   <div><b>Head Teacher's Remarks:</b> <span class="dotted-fill">${esc(headRemarkValue)}</span></div>
  </section>
+ <div class="sign"><div class="sign-block"><span class="sign-line"></span><b>CLASS TEACHER</b></div><div class="sign-block"><span class="sign-line"></span><b>HEADTEACHER</b></div></div>
  <footer class="report-footer">
   <div class="grading"><strong>GRADING SYSTEM:</strong><div>1. 80-100 % - Highest</div><div>2. 75-79 % - Higher</div><div>3. 70-74 % - Higher</div><div>4. 65-69 % - High Average</div><div>5. 60-64 % - Average</div></div>
   <div class="grading grading-middle"><div>6. 50-59 % - Low Average</div><div>7. 45-49 % - Low</div><div>8. 40-44 % - Lower</div><div>9. 1-39 % - Lowest</div></div>
   <div class="stamp">SCHOOL STAMP</div>
  </footer>
- <div class="sign"><div class="sign-block"><span class="sign-line"></span><b>CLASS TEACHER</b></div><div class="sign-block"><span class="sign-line"></span><b>HEADTEACHER</b></div></div>
  </article></div>`;
 }
 function showReportTab(){let p=getPupil();if(p)syncAttendanceInputs();if(!p){alert('Add a pupil and select View first.');return}document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab==='report'));$('entryView').classList.add('hidden');$('reportView').classList.remove('hidden');$('pupilSelect').innerHTML=records().map(x=>`<option value="${x.id}" ${x.id===activeId?'selected':''}>${esc(x.name||'Unnamed pupil')}</option>`).join('');$('reportHost').innerHTML=makeReport(p)}
