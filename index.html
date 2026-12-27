@@ -2535,6 +2535,37 @@ table.reporttable tfoot td{
 #bulk-print-root .report-card table.reporttable td:nth-child(6){
  width:9.75%!important;text-align:center!important;white-space:nowrap!important;
 }
+
+/* Shared individual/bulk header: equal side tracks and image borders only after successful load. */
+.report-card .rhead,#bulk-print-root .report-card .rhead{
+ display:grid!important;grid-template-columns:minmax(88px,88px) minmax(0,1fr) minmax(88px,88px)!important;
+ grid-template-areas:"crest heading photo" "ribbon ribbon ribbon"!important;width:100%!important;align-items:center!important;
+}
+.report-card .rhead .school-logo,#bulk-print-root .report-card .rhead .school-logo{
+ grid-area:crest!important;justify-self:start!important;align-self:center!important;width:86px!important;height:86px!important;
+ max-width:100%!important;object-fit:contain!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;
+}
+.report-card .rhead .pupil-photo,#bulk-print-root .report-card .rhead .pupil-photo{
+ grid-area:photo!important;justify-self:end!important;align-self:center!important;width:80px!important;height:98px!important;
+ max-width:100%!important;object-fit:cover!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;
+}
+.report-card .rhead .pupil-photo.image-ready,#bulk-print-root .report-card .rhead .pupil-photo.image-ready{
+ border:1px solid #172B4D!important;border-radius:5px!important;padding:2px!important;box-sizing:border-box!important;
+}
+.report-card .rhead.no-logo .school-logo,.report-card .rhead.no-photo .pupil-photo,
+#bulk-print-root .report-card .rhead.no-logo .school-logo,#bulk-print-root .report-card .rhead.no-photo .pupil-photo{display:none!important}
+.report-card .rhead .schoolhead,#bulk-print-root .report-card .rhead .schoolhead{
+ grid-area:heading!important;grid-column:2!important;justify-self:stretch!important;width:100%!important;min-width:0!important;text-align:center!important;
+}
+.report-card .rhead .ribbon,#bulk-print-root .report-card .rhead .ribbon{
+ grid-area:ribbon!important;grid-column:1/-1!important;justify-self:center!important;margin-inline:auto!important;text-align:center!important;
+}
+@media print{
+ #bulk-print-root .report-card .rhead{grid-template-columns:minmax(88px,88px) minmax(0,1fr) minmax(88px,88px)!important;grid-template-areas:"crest heading photo" "ribbon ribbon ribbon"!important}
+ #bulk-print-root .report-card .rhead .school-logo{border:0!important;outline:0!important}
+ #bulk-print-root .report-card .rhead .pupil-photo{border:0!important;outline:0!important}
+ #bulk-print-root .report-card .rhead .pupil-photo.image-ready{border:1px solid #172B4D!important;border-radius:5px!important;padding:2px!important}
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -2709,7 +2740,7 @@ function makeReport(p){
  let notPromoted=promotion.includes('not promoted')||promotion==='no';
  let promotedText=notPromoted?'':(p.promotion||'');
  return `<div class="report-page"><article class="report report-card">
- <div class="rhead ${headerSlots}">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="School logo" onerror="this.remove();this.closest('.rhead').classList.remove('has-logo');this.closest('.rhead').classList.add('no-logo')">`:``}<div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div>${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="Learner passport photograph" onerror="this.remove();this.closest('.rhead').classList.remove('has-photo');this.closest('.rhead').classList.add('no-photo')">`:``}<div class="ribbon">TERMINAL REPORT</div></div>
+ <div class="rhead ${headerSlots}">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="" onload="this.classList.add('image-ready')" onerror="this.remove();this.closest('.rhead').classList.remove('has-logo');this.closest('.rhead').classList.add('no-logo')">`:``}<div class="schoolhead"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div>${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="" onload="this.classList.add('image-ready')" onerror="this.remove();this.closest('.rhead').classList.remove('has-photo');this.closest('.rhead').classList.add('no-photo')">`:``}<div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(reportClassName)}</span></div><div><b>NUMBER ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
