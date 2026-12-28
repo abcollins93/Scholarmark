@@ -2566,6 +2566,48 @@ table.reporttable tfoot td{
  #bulk-print-root .report-card .rhead .pupil-photo{border:0!important;outline:0!important}
  #bulk-print-root .report-card .rhead .pupil-photo.image-ready{border:1px solid #172B4D!important;border-radius:5px!important;padding:2px!important}
 }
+
+/* Logo-free and photo-free reports: use a full-width centered vertical header stack. */
+.report-card .rhead.no-logo.no-photo,
+#bulk-print-root .report-card .rhead.no-logo.no-photo{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ text-align:center!important;width:100%!important;min-width:0!important;gap:0!important;
+ grid-template-columns:none!important;grid-template-areas:none!important;grid-template-rows:none!important;
+}
+.report-card .rhead.no-logo.no-photo .schoolhead,
+#bulk-print-root .report-card .rhead.no-logo.no-photo .schoolhead{
+ display:block!important;order:0!important;flex:0 0 auto!important;align-self:center!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;margin:0 auto!important;
+ text-align:center!important;grid-area:auto!important;grid-column:auto!important;
+}
+.report-card .rhead.no-logo.no-photo .schoolhead h2,
+.report-card .rhead.no-logo.no-photo .schoolhead h3,
+.report-card .rhead.no-logo.no-photo .schoolhead p,
+#bulk-print-root .report-card .rhead.no-logo.no-photo .schoolhead h2,
+#bulk-print-root .report-card .rhead.no-logo.no-photo .schoolhead h3,
+#bulk-print-root .report-card .rhead.no-logo.no-photo .schoolhead p{
+ display:block!important;max-width:100%!important;white-space:nowrap!important;
+ text-align:center!important;overflow-wrap:normal!important;word-break:normal!important;
+}
+.report-card .rhead.no-logo.no-photo .ribbon,
+#bulk-print-root .report-card .rhead.no-logo.no-photo .ribbon{
+ display:block!important;order:1!important;flex:0 0 auto!important;align-self:center!important;
+ grid-area:auto!important;grid-column:auto!important;margin:10px auto 8px!important;
+ text-align:center!important;white-space:nowrap!important;
+}
+@media print{
+ #bulk-print-root .report-card .rhead.no-logo.no-photo{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;width:100%!important;grid-template-columns:none!important;
+  grid-template-areas:none!important;grid-template-rows:none!important;
+ }
+ #bulk-print-root .report-card .rhead.no-logo.no-photo .schoolhead{
+  width:100%!important;max-width:100%!important;align-self:center!important;text-align:center!important;
+ }
+ #bulk-print-root .report-card .rhead.no-logo.no-photo .ribbon{
+  align-self:center!important;margin:10px auto 8px!important;
+ }
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
