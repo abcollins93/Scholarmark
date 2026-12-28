@@ -2675,6 +2675,148 @@ table.reporttable tfoot td{
  .report-card .rhead .ribbon,#bulk-print-root .report-card .rhead .ribbon{display:block!important;width:fit-content!important;margin:6px auto 0!important}
 }
 
+
+/* Final four-state header normalization: defeat legacy grid/stack rules in screen and print. */
+/* One shared three-slot row; empty slots remain transparent and dimensionally stable. */
+.report-card .rhead,
+#bulk-print-root .report-card .rhead{
+ display:block!important; width:100%!important; min-width:0!important;
+ grid-template-columns:none!important; grid-template-rows:none!important; grid-template-areas:none!important;
+}
+.report-card .rhead .header-row,
+#bulk-print-root .report-card .rhead .header-row{
+ display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+ align-items:center!important; justify-content:space-between!important;
+ gap:12px!important; width:100%!important; min-width:0!important;
+ box-sizing:border-box!important;
+}
+.report-card .rhead .header-left,
+.report-card .rhead .header-right,
+#bulk-print-root .report-card .rhead .header-left,
+#bulk-print-root .report-card .rhead .header-right{
+ display:flex!important; flex:0 0 76px!important; width:76px!important;
+ min-width:76px!important; max-width:76px!important; height:auto!important;
+ align-items:center!important; box-sizing:border-box!important;
+ border:0!important; outline:0!important; background:transparent!important;
+ box-shadow:none!important; padding:0!important;
+}
+.report-card .rhead .header-left,
+#bulk-print-root .report-card .rhead .header-left{justify-content:flex-start!important}
+.report-card .rhead .header-right,
+#bulk-print-root .report-card .rhead .header-right{justify-content:flex-end!important}
+.report-card .rhead .header-center,
+#bulk-print-root .report-card .rhead .header-center{
+ display:block!important; flex:1 1 auto!important; min-width:0!important;
+ width:auto!important; max-width:none!important; margin:0!important;
+ text-align:center!important; justify-self:auto!important;
+ grid-area:auto!important; grid-column:auto!important; grid-row:auto!important;
+ overflow-wrap:normal!important; word-break:normal!important;
+}
+.report-card .rhead .header-center h2,
+.report-card .rhead .header-center h3,
+.report-card .rhead .header-center p,
+#bulk-print-root .report-card .rhead .header-center h2,
+#bulk-print-root .report-card .rhead .header-center h3,
+#bulk-print-root .report-card .rhead .header-center p{
+ display:block!important; width:auto!important; max-width:100%!important;
+ margin-left:0!important; margin-right:0!important; text-align:center!important;
+ white-space:nowrap!important; overflow-wrap:normal!important; word-break:normal!important;
+}
+.report-card .rhead .header-left .school-logo,
+#bulk-print-root .report-card .rhead .header-left .school-logo{
+ display:block!important; width:76px!important; height:76px!important; max-width:76px!important;
+ object-fit:contain!important; object-position:center!important;
+ border:0!important; outline:0!important; background:transparent!important; box-shadow:none!important;
+}
+.report-card .rhead .header-right .pupil-photo,
+#bulk-print-root .report-card .rhead .header-right .pupil-photo{
+ display:block!important; width:72px!important; height:98px!important; max-width:76px!important;
+ object-fit:cover!important; object-position:50% 20%!important;
+ border:1.25px solid #172B4D!important; border-radius:5px!important;
+ padding:2px!important; background:#fff!important; box-sizing:border-box!important;
+}
+.report-card .rhead .ribbon,
+#bulk-print-root .report-card .rhead .ribbon{
+ display:block!important; position:static!important; width:fit-content!important;
+ max-width:100%!important; margin:6px auto 0!important; padding-left:26px!important;
+ padding-right:26px!important; text-align:center!important; white-space:nowrap!important;
+ justify-self:auto!important; align-self:auto!important;
+ grid-area:auto!important; grid-column:auto!important; grid-row:auto!important;
+}
+.report-card .rhead.no-logo.no-photo,
+#bulk-print-root .report-card .rhead.no-logo.no-photo{
+ display:block!important; flex-direction:initial!important; align-items:initial!important;
+ justify-content:initial!important; gap:0!important;
+ grid-template-columns:none!important; grid-template-rows:none!important; grid-template-areas:none!important;
+}
+.report-card .rhead.no-logo.no-photo .header-center,
+#bulk-print-root .report-card .rhead.no-logo.no-photo .header-center{
+ display:block!important; flex:1 1 auto!important; width:auto!important; max-width:none!important;
+ min-width:0!important; margin:0!important; align-self:auto!important;
+ text-align:center!important; grid-area:auto!important; grid-column:auto!important;
+}
+.report-card .rhead.no-logo.no-photo .ribbon,
+#bulk-print-root .report-card .rhead.no-logo.no-photo .ribbon{
+ display:block!important; flex:0 0 auto!important; align-self:auto!important;
+ width:fit-content!important; margin:6px auto 0!important;
+ grid-area:auto!important; grid-column:auto!important; grid-row:auto!important;
+}
+.report-card .rhead.no-logo .header-left,
+.report-card .rhead.no-photo .header-right,
+#bulk-print-root .report-card .rhead.no-logo .header-left,
+#bulk-print-root .report-card .rhead.no-photo .header-right{
+ border:0!important; outline:0!important; background:transparent!important; box-shadow:none!important;
+}
+@media print{
+ .report-card .rhead,
+ #bulk-print-root .report-card .rhead{
+  display:block!important; width:100%!important; min-width:0!important;
+  grid-template-columns:none!important; grid-template-rows:none!important; grid-template-areas:none!important;
+ }
+ .report-card .rhead .header-row,
+ #bulk-print-root .report-card .rhead .header-row{
+  display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+  align-items:center!important; justify-content:space-between!important;
+  gap:12px!important; width:100%!important; min-width:0!important;
+ }
+ .report-card .rhead .header-left,
+ .report-card .rhead .header-right,
+ #bulk-print-root .report-card .rhead .header-left,
+ #bulk-print-root .report-card .rhead .header-right{
+  display:flex!important; flex:0 0 76px!important; width:76px!important;
+  min-width:76px!important; max-width:76px!important;
+  border:0!important; outline:0!important; background:transparent!important; box-shadow:none!important;
+ }
+ .report-card .rhead .header-center,
+ #bulk-print-root .report-card .rhead .header-center{
+  display:block!important; flex:1 1 auto!important; width:auto!important;
+  min-width:0!important; max-width:none!important; text-align:center!important;
+  grid-area:auto!important; grid-column:auto!important; grid-row:auto!important;
+ }
+ .report-card .rhead .header-center h2,
+ .report-card .rhead .header-center h3,
+ .report-card .rhead .header-center p,
+ #bulk-print-root .report-card .rhead .header-center h2,
+ #bulk-print-root .report-card .rhead .header-center h3,
+ #bulk-print-root .report-card .rhead .header-center p{
+  white-space:nowrap!important; overflow-wrap:normal!important; word-break:normal!important;
+ }
+ .report-card .rhead .ribbon,
+ #bulk-print-root .report-card .rhead .ribbon{
+  display:block!important; width:fit-content!important; margin:6px auto 0!important;
+  grid-area:auto!important; grid-column:auto!important; grid-row:auto!important;
+ }
+ .report-card .rhead.no-logo.no-photo,
+ #bulk-print-root .report-card .rhead.no-logo.no-photo{
+  display:block!important; flex-direction:initial!important; align-items:initial!important;
+  justify-content:initial!important; grid-template-columns:none!important; grid-template-areas:none!important;
+ }
+ .report-card .rhead.no-logo.no-photo .header-center,
+ #bulk-print-root .report-card .rhead.no-logo.no-photo .header-center{
+  width:auto!important; max-width:none!important; min-width:0!important; text-align:center!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
