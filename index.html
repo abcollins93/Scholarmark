@@ -2817,6 +2817,71 @@ table.reporttable tfoot td{
  }
 }
 
+
+/* Hide unavailable header images completely; only successfully loaded images receive frames. */
+.report-card .rhead .header-left,
+.report-card .rhead .header-right,
+#bulk-print-root .report-card .rhead .header-left,
+#bulk-print-root .report-card .rhead .header-right{
+ border:0!important;outline:0!important;background:transparent!important;
+ box-shadow:none!important;padding:0!important;
+}
+.report-card .rhead .header-left::before,
+.report-card .rhead .header-left::after,
+.report-card .rhead .header-right::before,
+.report-card .rhead .header-right::after,
+#bulk-print-root .report-card .rhead .header-left::before,
+#bulk-print-root .report-card .rhead .header-left::after,
+#bulk-print-root .report-card .rhead .header-right::before,
+#bulk-print-root .report-card .rhead .header-right::after{
+ content:none!important;display:none!important;border:0!important;background:transparent!important;
+}
+.report-card .rhead .school-logo:not(.image-ready),
+.report-card .rhead .header-right .pupil-photo:not(.image-ready),
+#bulk-print-root .report-card .rhead .school-logo:not(.image-ready),
+#bulk-print-root .report-card .rhead .header-right .pupil-photo:not(.image-ready){
+ display:none!important;visibility:hidden!important;border:0!important;outline:0!important;
+ background:transparent!important;box-shadow:none!important;padding:0!important;
+}
+.report-card .rhead .school-logo.image-ready,
+#bulk-print-root .report-card .rhead .school-logo.image-ready{
+ display:block!important;border:0!important;outline:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+.report-card .rhead .header-right .pupil-photo,
+#bulk-print-root .report-card .rhead .header-right .pupil-photo{
+ display:none!important;border:0!important;outline:0!important;
+ background:transparent!important;box-shadow:none!important;padding:0!important;
+}
+.report-card .rhead .header-right .pupil-photo.image-ready,
+#bulk-print-root .report-card .rhead .header-right .pupil-photo.image-ready{
+ display:block!important;width:72px!important;height:98px!important;max-width:76px!important;
+ object-fit:cover!important;object-position:50% 20%!important;
+ border:1.25px solid #172B4D!important;border-radius:5px!important;
+ padding:2px!important;background:#fff!important;box-sizing:border-box!important;
+}
+.report-card .rhead.no-photo .header-right,
+.report-card .rhead.no-logo .header-left,
+#bulk-print-root .report-card .rhead.no-photo .header-right,
+#bulk-print-root .report-card .rhead.no-logo .header-left{
+ border:0!important;outline:0!important;background:transparent!important;
+ box-shadow:none!important;
+}
+@media print{
+ .report-card .rhead .school-logo:not(.image-ready),
+ .report-card .rhead .header-right .pupil-photo:not(.image-ready),
+ #bulk-print-root .report-card .rhead .school-logo:not(.image-ready),
+ #bulk-print-root .report-card .rhead .header-right .pupil-photo:not(.image-ready){
+  display:none!important;visibility:hidden!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;padding:0!important;
+ }
+ .report-card .rhead .header-right .pupil-photo.image-ready,
+ #bulk-print-root .report-card .rhead .header-right .pupil-photo.image-ready{
+  display:block!important;border:1.25px solid #172B4D!important;
+  border-radius:5px!important;padding:2px!important;background:#fff!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
@@ -2991,7 +3056,7 @@ function makeReport(p){
  let notPromoted=promotion.includes('not promoted')||promotion==='no';
  let promotedText=notPromoted?'':(p.promotion||'');
  return `<div class="report-page"><article class="report report-card">
- <div class="rhead ${headerSlots}"><div class="header-row"><div class="header-left">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="" onload="this.classList.add('image-ready')" onerror="this.remove();this.closest('.rhead').classList.remove('has-logo');this.closest('.rhead').classList.add('no-logo')">`:``}</div><div class="schoolhead header-center"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div><div class="header-right">${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="" onload="this.classList.add('image-ready')" onerror="this.remove();this.closest('.rhead').classList.remove('has-photo');this.closest('.rhead').classList.add('no-photo')">`:``}</div></div><div class="ribbon">TERMINAL REPORT</div></div>
+ <div class="rhead ${headerSlots}"><div class="header-row"><div class="header-left">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="" onload="if(this.naturalWidth>0&&this.naturalHeight>0){this.classList.add('image-ready')}else{this.remove();this.closest('.rhead').classList.remove('has-logo');this.closest('.rhead').classList.add('no-logo')}" onerror="this.remove();this.closest('.rhead').classList.remove('has-logo');this.closest('.rhead').classList.add('no-logo')">`:``}</div><div class="schoolhead header-center"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div><div class="header-right">${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="" onload="if(this.naturalWidth>0&&this.naturalHeight>0){this.classList.add('image-ready')}else{this.remove();this.closest('.rhead').classList.remove('has-photo');this.closest('.rhead').classList.add('no-photo')}" onerror="this.remove();this.closest('.rhead').classList.remove('has-photo');this.closest('.rhead').classList.add('no-photo')">`:``}</div></div><div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
   <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill">${esc(p.name||'')}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(reportClassName)}</span></div><div><b>NUMBER ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
