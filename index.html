@@ -2882,6 +2882,264 @@ table.reporttable tfoot td{
  }
 }
 
+
+
+/* ScholarMark finishing refinements: restrained signature + balanced report details. */
+/* Preserve the existing card dimensions and inner spacing; refine only its frame treatment. */
+.report-card,
+#bulk-print-root .report-card{
+  box-sizing:border-box!important;
+  border-style:solid!important;
+  border-color:#172B4D!important;
+  border-top-color:#C49A3A!important;
+  border-radius:8px!important;
+  background:#FFFFFF!important;
+}
+
+/* School identity: retain the existing symmetric image slots and center track. */
+.report-card .rhead .header-center,
+#bulk-print-root .report-card .rhead .header-center{
+  min-width:0!important;
+  text-align:center!important;
+}
+.report-card .rhead .header-center h2,
+.report-card .rhead .header-center h3,
+.report-card .rhead .header-center p,
+#bulk-print-root .report-card .rhead .header-center h2,
+#bulk-print-root .report-card .rhead .header-center h3,
+#bulk-print-root .report-card .rhead .header-center p{
+  display:block!important;
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  text-align:center!important;
+}
+.report-card .rhead .header-center h2,
+#bulk-print-root .report-card .rhead .header-center h2{
+  line-height:1.16!important;
+  margin-top:0!important;
+  margin-bottom:4px!important;
+}
+.report-card .rhead .header-center h3,
+#bulk-print-root .report-card .rhead .header-center h3{
+  line-height:1.22!important;
+  margin-top:0!important;
+  margin-bottom:4px!important;
+}
+.report-card .rhead .header-center p,
+#bulk-print-root .report-card .rhead .header-center p{
+  line-height:1.25!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+.report-card .rhead,
+#bulk-print-root .report-card .rhead{
+  border-bottom:1px solid rgba(196,154,58,.8)!important;
+  padding-bottom:6px!important;
+}
+.report-card .rhead .ribbon,
+#bulk-print-root .report-card .rhead .ribbon{
+  color:#172B4D!important;
+  background:#FFFFFF!important;
+  border:1px solid #172B4D!important;
+  border-bottom:2px solid #C49A3A!important;
+  box-shadow:none!important;
+  border-radius:5px!important;
+}
+
+/* Quiet, consistent section and table rules; retain the existing table geometry. */
+.report-card .student-details,
+#bulk-print-root .report-card .student-details{
+  border-bottom:1px solid rgba(23,43,77,.48)!important;
+  padding-bottom:5px!important;
+}
+.report-card table.reporttable,
+#bulk-print-root .report-card table.reporttable{
+  border-color:rgba(23,43,77,.72)!important;
+}
+.report-card table.reporttable th,
+.report-card table.reporttable td,
+#bulk-print-root .report-card table.reporttable th,
+#bulk-print-root .report-card table.reporttable td{
+  border-color:rgba(23,43,77,.62)!important;
+}
+.report-card table.reporttable th,
+#bulk-print-root .report-card table.reporttable th{
+  background:#EAF0F6!important;
+  padding-top:9px!important;
+  padding-bottom:9px!important;
+}
+.report-card table.reporttable tfoot,
+.report-card table.reporttable tfoot tr,
+.report-card table.reporttable tfoot td,
+#bulk-print-root .report-card table.reporttable tfoot,
+#bulk-print-root .report-card table.reporttable tfoot tr,
+#bulk-print-root .report-card table.reporttable tfoot td{
+  background:#EAF0F6!important;
+}
+
+/* One consistent Score Red shade and weight for every red result/ordinal. */
+.report-card .redval,
+.report-card .total-score.redval,
+.report-card .bio-position,
+#bulk-print-root .report-card .redval,
+#bulk-print-root .report-card .total-score.redval,
+#bulk-print-root .report-card .bio-position{
+  color:#B91C1C!important;
+  font-weight:700!important;
+}
+
+/* Keep biodata labels light, while retaining the bold POSITION label/value treatment. */
+.report-card .detail-row,
+#bulk-print-root .report-card .detail-row{
+  align-items:baseline!important;
+  row-gap:5px!important;
+  line-height:1.3!important;
+}
+.report-card .detail-row b,
+#bulk-print-root .report-card .detail-row b{
+  font-weight:400!important;
+}
+.report-card .row-three>div:nth-child(2)>b,
+#bulk-print-root .report-card .row-three>div:nth-child(2)>b{
+  font-weight:800!important;
+}
+.report-card .detail-row .fill,
+#bulk-print-root .report-card .detail-row .fill{
+  box-sizing:border-box!important;
+  vertical-align:baseline!important;
+}
+
+/* Give the two long-form remarks balanced writing width without changing their text. */
+.report-card .summary-lines>div:nth-child(4),
+.report-card .summary-lines>div:nth-child(5),
+#bulk-print-root .report-card .summary-lines>div:nth-child(4),
+#bulk-print-root .report-card .summary-lines>div:nth-child(5){
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr)!important;
+  align-items:baseline!important;
+  column-gap:6px!important;
+  line-height:1.35!important;
+  min-width:0!important;
+}
+.report-card .summary-lines>div:nth-child(4) .dotted-fill,
+.report-card .summary-lines>div:nth-child(5) .dotted-fill,
+#bulk-print-root .report-card .summary-lines>div:nth-child(4) .dotted-fill,
+#bulk-print-root .report-card .summary-lines>div:nth-child(5) .dotted-fill{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+
+/* Identical signature rules and label spacing on both sides. */
+.report-card .sign,
+#bulk-print-root .report-card .sign{
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:24px!important;
+}
+.report-card .sign-block,
+#bulk-print-root .report-card .sign-block{
+  flex:1 1 0!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  text-align:center!important;
+}
+.report-card .sign .sign-line,
+#bulk-print-root .report-card .sign .sign-line{
+  display:block!important;
+  width:100%!important;
+  height:18px!important;
+  min-height:18px!important;
+  margin:0 0 5px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-bottom:1px dotted #172B4D!important;
+  position:relative!important;
+}
+.report-card .sign .sign-line::before,
+#bulk-print-root .report-card .sign .sign-line::before{
+  content:""!important;
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  width:18px!important;
+  border-top:2px solid #C49A3A!important;
+}
+
+/* Delicate gold stamp frame and inner dashed guide; preserve stamp dimensions and type size. */
+.report-card .stamp.stamp-box,
+#bulk-print-root .report-card .stamp.stamp-box{
+  border:1.25px solid #C49A3A!important;
+  border-radius:6px!important;
+  background:#FFFFFF!important;
+  color:#64748B!important;
+  text-align:center!important;
+  place-items:center!important;
+}
+.report-card .stamp.stamp-box::after,
+#bulk-print-root .report-card .stamp.stamp-box::after{
+  inset:4px!important;
+  border:1px dashed rgba(23,43,77,.48)!important;
+  border-radius:4px!important;
+}
+
+/* Keep grading type size unchanged; align both description columns to the same rhythm. */
+.report-card .grading,
+.report-card .grading-middle,
+#bulk-print-root .report-card .grading,
+#bulk-print-root .report-card .grading-middle{
+  line-height:1.42!important;
+  align-self:start!important;
+}
+.report-card .grading>div,
+.report-card .grading-middle>div,
+#bulk-print-root .report-card .grading>div,
+#bulk-print-root .report-card .grading-middle>div{
+  line-height:1.42!important;
+  min-height:1.42em!important;
+}
+
+/* Individual and bulk print parity; preserve existing A4 page sizing and page breaks. */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .report-card,
+  #bulk-print-root .report-card{
+    background:#FFFFFF!important;
+    border-color:#172B4D!important;
+    border-top-color:#C49A3A!important;
+    border-radius:8px!important;
+  }
+  .report-card .rhead,
+  #bulk-print-root .report-card .rhead{
+    border-bottom-color:rgba(196,154,58,.8)!important;
+  }
+  .report-card .rhead .ribbon,
+  #bulk-print-root .report-card .rhead .ribbon{
+    color:#172B4D!important;
+    background:#FFFFFF!important;
+    border-color:#172B4D!important;
+    border-bottom-color:#C49A3A!important;
+  }
+  .report-card table.reporttable th,
+  #bulk-print-root .report-card table.reporttable th{
+    background:#EAF0F6!important;
+    padding-top:9px!important;
+    padding-bottom:9px!important;
+  }
+  .report-card table.reporttable tfoot td,
+  #bulk-print-root .report-card table.reporttable tfoot td{
+    background:#EAF0F6!important;
+  }
+  .report-card .stamp.stamp-box,
+  #bulk-print-root .report-card .stamp.stamp-box{
+    background:#FFFFFF!important;
+    border-color:#C49A3A!important;
+  }
+}
+
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
