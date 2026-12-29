@@ -3312,9 +3312,9 @@ function normalizePrefectName(value){return String(value??'').normalize('NFKD').
 function normalizePrefectTokens(value){return String(value??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean).sort()}
 function normalizePrefectClass(value){return String(value??'').trim().toUpperCase().replace(/^BASIC\\s*/,'BS').replace(/\\s+/g,'')}
 const BS6_PREFECT_ALIASES={
- 'KPOYISU SANDRA':'SANDRA KPOYIZUN',
- 'AKOFO PREMPEH DORA':'DORA AKOFFO PREMPEH',
- 'OWUSUAA VICTORIA':'OWUSUWAH VICTORIA'
+ 'KPOYISUSANDRA':'SANDRA KPOYIZUN',
+ 'AKOFOPREMPEHDORA':'DORA AKOFFO PREMPEH',
+ 'OWUSUAAVICTORIA':'OWUSUWAH VICTORIA'
 };
 function prefectorialOfficesForPupil(p,cohort){
  const pupilYear=String(p.academic_year??p.year??'').trim();
