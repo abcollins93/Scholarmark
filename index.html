@@ -3308,53 +3308,85 @@ const PREFECTORIAL_APPOINTMENTS_2026_2027 = Object.freeze([
     "rank": "Assistant"
   }
 ]);
-function normalizePrefectName(value){return String(value??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
-function normalizePrefectTokens(value){return String(value??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean).sort()}
-function normalizePrefectClass(value){return String(value??'').trim().toUpperCase().replace(/^BASIC\\s*/,'BS').replace(/\\s+/g,'')}
+function normalizePrefectName(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function normalizePrefectTokens(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean).sort()}
+function normalizePrefectClass(value){return String(value??'').trim().toUpperCase().replace(/^BASIC\s*/,'BS').replace(/\s+/g,'')}
 const BS6_PREFECT_ALIASES={
  'KPOYISU SANDRA':'SANDRA KPOYIZUN',
  'AKOFO PREMPEH DORA':'DORA AKOFFO PREMPEH',
  'OWUSUAA VICTORIA':'OWUSUWAH VICTORIA'
 };
+// Build a validated, keyed lookup once so every single and bulk card uses the same populated source.
+const PREFECTORIAL_OFFICES_BY_NAME_2026_2027=Object.create(null);
+try{
+ if(Array.isArray(PREFECTORIAL_APPOINTMENTS_2026_2027)){
+  PREFECTORIAL_APPOINTMENTS_2026_2027.forEach(a=>{
+   try{
+    if(!a||typeof a!=='object'||!a.name||!a.office||!a.rank)return;
+    const k=normalizePrefectName(a.name);if(!k)return;
+    (PREFECTORIAL_OFFICES_BY_NAME_2026_2027[k]||(PREFECTORIAL_OFFICES_BY_NAME_2026_2027[k]=[])).push(a);
+   }catch(recordError){console.warn('Skipping invalid prefect appointment record.',recordError)}
+  });
+ }
+}catch(mapError){console.warn('Prefect appointment lookup could not be prepared.',mapError)}
 function prefectorialOfficesForPupil(p,cohort){
- const pupilYear=String(p.academic_year??p.year??'').trim();
- const pupilClass=normalizePrefectClass(p.class_level??p.className);
+ const pupilYear=String(p?.academic_year??p?.year??'').trim().replace(/\s+/g,'');
+ const pupilClass=normalizePrefectClass(p?.class_level??p?.className);
  if(pupilYear!=='2026/2027'||pupilClass!=='BS6')return [];
- const studentId=String(p.student_id??p.studentId??p.id??'').trim();
- const byId=studentId?PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>a.studentId&&String(a.studentId)===studentId):[];
+ if(!PREFECTORIAL_OFFICES_BY_NAME_2026_2027||!Object.keys(PREFECTORIAL_OFFICES_BY_NAME_2026_2027).length)return [];
+ const appointments=Object.values(PREFECTORIAL_OFFICES_BY_NAME_2026_2027).flat();
+ const studentId=String(p?.student_id??p?.studentId??p?.id??'').trim();
+ const byId=studentId?appointments.filter(a=>a.studentId&&String(a.studentId)===studentId):[];
  if(byId.length)return byId;
- const key=normalizePrefectName(p.name);if(!key)return [];
+ const key=normalizePrefectName(p?.name);if(!key)return [];
  const pupils=Array.isArray(cohort)?cohort:[];
  const hasSafeNameIdentity=()=>{
-  const sameKey=pupils.filter(x=>normalizePrefectName(x.name)===key);
-  const distinctIds=new Set(sameKey.map(x=>String(x.student_id??x.studentId??x.id??'').trim()||x));
-  if(distinctIds.size>1){
-   console.warn('Prefect badge withheld: multiple Basic 6 pupils share the same complete normalized name.',p.name);
-   return false;
-  }
-  return true;
+  try{
+   const sameKey=pupils.filter(x=>{try{return x&&normalizePrefectName(x.name)===key}catch(e){return false}});
+   const distinctIds=new Set(sameKey.map(x=>String(x.student_id??x.studentId??x.id??'').trim()||x));
+   if(distinctIds.size>1){
+    console.warn('Prefect badge withheld: multiple Basic 6 pupils share the same complete normalized name.',p?.name);
+    return false;
+   }
+   return true;
+  }catch(collisionError){console.warn('Prefect duplicate check failed; withholding name-based badge.',collisionError);return false}
  };
- const exact=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>normalizePrefectName(a.name)===key);
+ const exact=PREFECTORIAL_OFFICES_BY_NAME_2026_2027[key]||[];
  if(exact.length)return hasSafeNameIdentity()?exact:[];
  const aliasName=Object.entries(BS6_PREFECT_ALIASES).find(([alias])=>normalizePrefectName(alias)===key)?.[1];
  if(aliasName){
-  const aliasKey=normalizePrefectName(aliasName);
-  const aliasMatches=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>normalizePrefectName(a.name)===aliasKey);
+  const aliasMatches=PREFECTORIAL_OFFICES_BY_NAME_2026_2027[normalizePrefectName(aliasName)]||[];
   if(aliasMatches.length)return hasSafeNameIdentity()?aliasMatches:[];
  }
- const pupilTokens=normalizePrefectTokens(p.name);
+ const pupilTokens=normalizePrefectTokens(p?.name);
  if(!pupilTokens.length)return [];
- const tokenMatches=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>{
-  const appointmentTokens=normalizePrefectTokens(a.name);
-  return appointmentTokens.length>0&&appointmentTokens.every(token=>pupilTokens.includes(token));
+ const tokenMatches=appointments.filter(a=>{
+  try{
+   const appointmentTokens=normalizePrefectTokens(a.name);
+   return appointmentTokens.length>0&&appointmentTokens.every(token=>pupilTokens.includes(token));
+  }catch(recordError){console.warn('Skipping malformed prefect appointment during token matching.',recordError);return false}
  });
  if(!tokenMatches.length)return [];
  const matchedKeys=[...new Set(tokenMatches.map(a=>normalizePrefectName(a.name)))];
  if(matchedKeys.length!==1){
-  console.warn('Prefect badge withheld: name-token match is ambiguous.',p.name);
+  console.warn('Prefect badge withheld: name-token match is ambiguous.',p?.name);
   return [];
  }
  return hasSafeNameIdentity()?tokenMatches:[];
+}
+function safePrefectorialOfficesForPupil(p,cohort){
+ try{return prefectorialOfficesForPupil(p,cohort)}catch(error){console.warn('Prefect badge lookup failed for this pupil; continuing report generation.',error);return []}
+}
+function safePrefectBadgeHtml(offices){
+ try{
+  if(!Array.isArray(offices))return '';
+  return '<span class="prefect-office-badges">'+offices.map(a=>{
+   try{
+    if(!a||!a.office||!a.rank)return '';
+    return '<span class="prefect-office-badge">'+esc(a.office)+' — '+esc(a.rank)+'</span>';
+   }catch(error){console.warn('Skipping malformed prefect badge.',error);return ''}
+  }).filter(Boolean).join(' ')+'</span>';
+ }catch(error){console.warn('Prefect badge rendering failed; continuing report generation.',error);return ''}
 }
 function makeReport(p){
  const hasSchoolLogo=typeof db.school.logo==='string'&&db.school.logo.trim().length>0;
@@ -3364,7 +3396,8 @@ function makeReport(p){
  const reportClassName=String(p.className||'').trim().replace(/^BS\s*/i,'Basic ');
  const conductValue=p.conduct??'',interestValue=p.interest??'',teacherRemarkValue=p.remarks||p.teacherRemark||'',headRemarkValue=p.headTeacherRemarks||p.headRemark||'';
  let subs=db.subjects[p.className]||[],arr=db.classes[[p.className,p.term,p.year].join('|')]||[],totC=0,totE=0,tot=0,n=0;
- const prefectorialOffices=prefectorialOfficesForPupil(p,arr);
+ const prefectorialOffices=safePrefectorialOfficesForPupil(p,arr);
+ const prefectorialBadgeHtml=safePrefectBadgeHtml(prefectorialOffices);
  const displayOrder=[['ENGLISH LANG.','ENGLISH'],['MATHEMATICS'],['HISTORY'],['INTEGRATED SCIENCE','SCIENCE'],['GHANAIAN LANGUAGE','TWI'],['CREATIVE ARTS'],['COMPUTING'],['R.M.E']];
  const canonical=s=>String(s).toUpperCase().replace(/\./g,'').replace(/\s+/g,' ').trim();
  const excluded=['P.E','OUR WORLD OUR PEOPLE'];
@@ -3384,7 +3417,7 @@ function makeReport(p){
  return `<div class="report-page"><article class="report report-card">
  <div class="rhead ${headerSlots}"><div class="header-row"><div class="header-left">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="" onload="if(this.naturalWidth>0&&this.naturalHeight>0){this.classList.add('image-ready')}else{const card=this.closest('.rhead');if(card){card.classList.remove('has-logo');card.classList.add('no-logo')}this.remove()}" onerror="const card=this.closest('.rhead');if(card){card.classList.remove('has-logo');card.classList.add('no-logo')}this.remove()">`:``}</div><div class="schoolhead header-center"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div><div class="header-right">${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="" onload="if(this.naturalWidth>0&&this.naturalHeight>0){this.classList.add('image-ready')}else{const card=this.closest('.rhead');if(card){card.classList.remove('has-photo');card.classList.add('no-photo')}this.remove()}" onerror="const card=this.closest('.rhead');if(card){card.classList.remove('has-photo');card.classList.add('no-photo')}this.remove()">`:``}</div></div><div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
-  <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill"><span class="student-name-value">${esc(p.name||'')}</span>${prefectorialOffices.length?'<span class="prefect-office-badges">'+prefectorialOffices.map(a=>'<span class="prefect-office-badge">'+esc(a.office)+' — '+esc(a.rank)+'</span>').join(' ')+'</span>':''}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
+  <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill"><span class="student-name-value">${esc(p.name||'')}</span>${prefectorialBadgeHtml}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(reportClassName)}</span></div><div><b>NUMBER ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
   <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(nextTermValue)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
   <div class="detail-row row-four"><span class="academic-year-inline"><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></span><span class="not-promoted-label"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></span></div>
