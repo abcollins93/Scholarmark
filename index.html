@@ -2966,6 +2966,49 @@ table.reporttable tfoot td{
   text-align:right!important;
  }
 }
+
+/* Wet-ink signing clearance: preserve a shared signature baseline in preview and both A4 print paths. */
+.report-card .sign,
+#bulk-print-root .report-card .sign{
+ box-sizing:border-box!important;
+ padding-top:24px!important;
+ margin-top:0!important;
+ align-items:end!important;
+}
+.report-card .sign-block,
+#bulk-print-root .report-card .sign-block{
+ align-self:end!important;
+}
+.report-card .sign-block .sign-line,
+#bulk-print-root .report-card .sign-block .sign-line{
+ grid-row:1!important;
+ align-self:end!important;
+}
+@media print{
+ .report-card .sign,
+ #bulk-print-root .report-card .sign{
+  box-sizing:border-box!important;
+  padding-top:24px!important;
+  margin-top:0!important;
+  align-items:end!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+ }
+ .report-card .sign-block,
+ #bulk-print-root .report-card .sign-block{
+  align-self:end!important;
+ }
+ .report-card table.reporttable tbody td,
+ .report-card table.reporttable tfoot td{
+  padding-top:8px!important;
+  padding-bottom:8px!important;
+ }
+ #bulk-print-root .report-card table.reporttable tbody td,
+ #bulk-print-root .report-card table.reporttable tfoot td{
+  padding-top:7px!important;
+  padding-bottom:7px!important;
+ }
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
