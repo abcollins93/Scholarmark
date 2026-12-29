@@ -3336,7 +3336,7 @@ function prefectorialOfficesForPupil(p,cohort){
  };
  const exact=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>normalizePrefectName(a.name)===key);
  if(exact.length)return hasSafeNameIdentity()?exact:[];
- const aliasName=BS6_PREFECT_ALIASES[key];
+ const aliasName=Object.entries(BS6_PREFECT_ALIASES).find(([alias])=>normalizePrefectName(alias)===key)?.[1];
  if(aliasName){
   const aliasKey=normalizePrefectName(aliasName);
   const aliasMatches=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>normalizePrefectName(a.name)===aliasKey);
