@@ -2966,6 +2966,124 @@ table.reporttable tfoot td{
   text-align:right!important;
  }
 }
+
+/* High-fidelity typography, numeric alignment and image rendering for shared report cards. */
+.report-card,
+#bulk-print-root .report-card{
+ -webkit-print-color-adjust:exact!important;
+ print-color-adjust:exact!important;
+ -webkit-font-smoothing:antialiased!important;
+ text-rendering:geometricPrecision!important;
+ font-variant-numeric:lining-nums!important;
+}
+.report-card *,
+#bulk-print-root .report-card *{
+ -webkit-print-color-adjust:exact!important;
+ print-color-adjust:exact!important;
+ -webkit-font-smoothing:antialiased!important;
+ text-rendering:geometricPrecision!important;
+}
+.report-card table.reporttable{
+ border-collapse:collapse!important;
+ border-spacing:0!important;
+}
+.report-card table.reporttable th,
+.report-card table.reporttable td{
+ border-width:.65pt!important;
+ border-style:solid!important;
+ border-color:#172B4D!important;
+}
+.report-card table.reporttable th{
+ background-color:#EAF0F6!important;
+ color:#172B4D!important;
+}
+.report-card table.reporttable tfoot td{
+ background-color:#EAF0F6!important;
+}
+.report-card table.reporttable tbody td:nth-child(2),
+.report-card table.reporttable tbody td:nth-child(3),
+.report-card table.reporttable tbody td:nth-child(4),
+.report-card table.reporttable tbody td:nth-child(5),
+.report-card table.reporttable tbody td:nth-child(6),
+.report-card table.reporttable tfoot td:nth-child(2),
+.report-card table.reporttable tfoot td:nth-child(3),
+.report-card table.reporttable tfoot td:nth-child(4),
+.report-card table.reporttable tfoot td:nth-child(5),
+.report-card table.reporttable tfoot td:nth-child(6),
+#bulk-print-root .report-card table.reporttable tbody td:nth-child(2),
+#bulk-print-root .report-card table.reporttable tbody td:nth-child(3),
+#bulk-print-root .report-card table.reporttable tbody td:nth-child(4),
+#bulk-print-root .report-card table.reporttable tbody td:nth-child(5),
+#bulk-print-root .report-card table.reporttable tbody td:nth-child(6),
+#bulk-print-root .report-card table.reporttable tfoot td:nth-child(2),
+#bulk-print-root .report-card table.reporttable tfoot td:nth-child(3),
+#bulk-print-root .report-card table.reporttable tfoot td:nth-child(4),
+#bulk-print-root .report-card table.reporttable tfoot td:nth-child(5),
+#bulk-print-root .report-card table.reporttable tfoot td:nth-child(6){
+ font-variant-numeric:tabular-nums lining-nums!important;
+}
+.report-card .detail-row .fill,
+.report-card .detail-row .redval,
+.report-card .summary-first,
+.report-card .summary-first *,
+.report-card .attendance-value,
+.report-card .attendance-out-value,
+#bulk-print-root .report-card .detail-row .fill,
+#bulk-print-root .report-card .detail-row .redval,
+#bulk-print-root .report-card .summary-first,
+#bulk-print-root .report-card .summary-first *,
+#bulk-print-root .report-card .attendance-value,
+#bulk-print-root .report-card .attendance-out-value{
+ font-variant-numeric:tabular-nums lining-nums!important;
+}
+.report-card .school-logo,
+.report-card .pupil-photo,
+#bulk-print-root .report-card .school-logo,
+#bulk-print-root .report-card .pupil-photo{
+ image-rendering:-webkit-optimize-contrast!important;
+ image-rendering:crisp-edges!important;
+}
+@media print{
+ .report-card,
+ #bulk-print-root .report-card{
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:geometricPrecision!important;
+  transform:none!important;
+ }
+ .report-card *,
+ #bulk-print-root .report-card *{
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:geometricPrecision!important;
+ }
+ .report-card .prefect-badge,
+ #bulk-print-root .report-card .prefect-badge{
+  transform:none!important;
+ }
+ .report-card table.reporttable,
+ #bulk-print-root .report-card table.reporttable{
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+ }
+ .report-card table.reporttable th,
+ .report-card table.reporttable td,
+ #bulk-print-root .report-card table.reporttable th,
+ #bulk-print-root .report-card table.reporttable td{
+  border-width:.65pt!important;
+  border-style:solid!important;
+  border-color:#172B4D!important;
+ }
+ .report-card .school-logo,
+ .report-card .pupil-photo,
+ #bulk-print-root .report-card .school-logo,
+ #bulk-print-root .report-card .pupil-photo{
+  image-rendering:-webkit-optimize-contrast!important;
+  image-rendering:crisp-edges!important;
+ }
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
