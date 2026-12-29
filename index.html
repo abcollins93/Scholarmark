@@ -3308,9 +3308,14 @@ const PREFECTORIAL_APPOINTMENTS_2026_2027 = Object.freeze([
     "rank": "Assistant"
   }
 ]);
-function normalizePrefectName(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
-function normalizePrefectTokens(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean).sort()}
-function normalizePrefectClass(value){return String(value??'').trim().toUpperCase().replace(/^BASIC\s*/,'BS').replace(/\s+/g,'')}
+function normalizePrefectName(value){return String(value??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function normalizePrefectTokens(value){return String(value??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean).sort()}
+function normalizePrefectClass(value){return String(value??'').trim().toUpperCase().replace(/^BASIC\\s*/,'BS').replace(/\\s+/g,'')}
+const BS6_PREFECT_ALIASES={
+ 'KPOYISU SANDRA':'SANDRA KPOYIZUN',
+ 'AKOFO PREMPEH DORA':'DORA AKOFFO PREMPEH',
+ 'OWUSUAA VICTORIA':'OWUSUWAH VICTORIA'
+};
 function prefectorialOfficesForPupil(p,cohort){
  const pupilYear=String(p.academic_year??p.year??'').trim();
  const pupilClass=normalizePrefectClass(p.class_level??p.className);
@@ -3320,13 +3325,23 @@ function prefectorialOfficesForPupil(p,cohort){
  if(byId.length)return byId;
  const key=normalizePrefectName(p.name);if(!key)return [];
  const pupils=Array.isArray(cohort)?cohort:[];
- // Suppress only a genuine duplicate: two distinct pupil records with the same complete normalized name.
- const sameKey=pupils.filter(x=>normalizePrefectName(x.name)===key);
- const distinctIds=new Set(sameKey.map(x=>String(x.student_id??x.studentId??x.id??'').trim()||x));
- if(distinctIds.size>1)return [];
+ const hasSafeNameIdentity=()=>{
+  const sameKey=pupils.filter(x=>normalizePrefectName(x.name)===key);
+  const distinctIds=new Set(sameKey.map(x=>String(x.student_id??x.studentId??x.id??'').trim()||x));
+  if(distinctIds.size>1){
+   console.warn('Prefect badge withheld: multiple Basic 6 pupils share the same complete normalized name.',p.name);
+   return false;
+  }
+  return true;
+ };
  const exact=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>normalizePrefectName(a.name)===key);
- if(exact.length)return exact;
- // Token fallback allows reordered names and extra name parts, but never matches on a shared token alone.
+ if(exact.length)return hasSafeNameIdentity()?exact:[];
+ const aliasName=BS6_PREFECT_ALIASES[key];
+ if(aliasName){
+  const aliasKey=normalizePrefectName(aliasName);
+  const aliasMatches=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>normalizePrefectName(a.name)===aliasKey);
+  if(aliasMatches.length)return hasSafeNameIdentity()?aliasMatches:[];
+ }
  const pupilTokens=normalizePrefectTokens(p.name);
  if(!pupilTokens.length)return [];
  const tokenMatches=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>{
@@ -3335,8 +3350,11 @@ function prefectorialOfficesForPupil(p,cohort){
  });
  if(!tokenMatches.length)return [];
  const matchedKeys=[...new Set(tokenMatches.map(a=>normalizePrefectName(a.name)))];
- if(matchedKeys.length!==1)return [];
- return tokenMatches;
+ if(matchedKeys.length!==1){
+  console.warn('Prefect badge withheld: name-token match is ambiguous.',p.name);
+  return [];
+ }
+ return hasSafeNameIdentity()?tokenMatches:[];
 }
 function makeReport(p){
  const hasSchoolLogo=typeof db.school.logo==='string'&&db.school.logo.trim().length>0;
