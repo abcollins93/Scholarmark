@@ -3214,97 +3214,97 @@ const PREFECTORIAL_APPOINTMENTS_2026_2027 = Object.freeze([
   {
     "studentId": null,
     "name": "CLETUS LARBI",
-    "office": "Section Leader - Opoku Ware",
+    "office": "Section Leader — Opoku Ware",
     "rank": "Main"
   },
   {
     "studentId": null,
     "name": "JEFFERY BREFO",
-    "office": "Section Leader - Opoku Ware",
+    "office": "Section Leader — Opoku Ware",
     "rank": "Assistant"
   },
   {
     "studentId": null,
     "name": "HANNAH ASARE",
-    "office": "Section Leader - Opoku Ware",
+    "office": "Section Leader — Opoku Ware",
     "rank": "Main"
   },
   {
     "studentId": null,
     "name": "DORIS SERWAA",
-    "office": "Section Leader - Opoku Ware",
+    "office": "Section Leader — Opoku Ware",
     "rank": "Assistant"
   },
   {
     "studentId": null,
     "name": "AKOSAH MAXWELL",
-    "office": "Section Leader - Prempeh",
+    "office": "Section Leader — Prempeh",
     "rank": "Main"
   },
   {
     "studentId": null,
     "name": "KENNEDY KONADU YIADOM",
-    "office": "Section Leader - Prempeh",
+    "office": "Section Leader — Prempeh",
     "rank": "Assistant"
   },
   {
     "studentId": null,
     "name": "CHRISTABEL NORSHIE",
-    "office": "Section Leader - Prempeh",
+    "office": "Section Leader — Prempeh",
     "rank": "Main"
   },
   {
     "studentId": null,
     "name": "NORA NSIAH",
-    "office": "Section Leader - Prempeh",
+    "office": "Section Leader — Prempeh",
     "rank": "Assistant"
   },
   {
     "studentId": null,
     "name": "GERRARD ADU OWUSU",
-    "office": "Section Leader - Osei Tutu",
+    "office": "Section Leader — Osei Tutu",
     "rank": "Main"
   },
   {
     "studentId": null,
     "name": "MARCUS OWUSU AMPOFO",
-    "office": "Section Leader - Osei Tutu",
+    "office": "Section Leader — Osei Tutu",
     "rank": "Assistant"
   },
   {
     "studentId": null,
     "name": "COMFORT DARKOWAH",
-    "office": "Section Leader - Osei Tutu",
+    "office": "Section Leader — Osei Tutu",
     "rank": "Main"
   },
   {
     "studentId": null,
     "name": "MAYBEL APPAU",
-    "office": "Section Leader - Osei Tutu",
+    "office": "Section Leader — Osei Tutu",
     "rank": "Assistant"
   },
   {
     "studentId": null,
     "name": "NATHANIEL AKUOKO",
-    "office": "Section Leader - Obiri Yeboah",
+    "office": "Section Leader — Obiri Yeboah",
     "rank": "Main"
   },
   {
     "studentId": null,
     "name": "BRIGHT AMPONSAH",
-    "office": "Section Leader - Obiri Yeboah",
+    "office": "Section Leader — Obiri Yeboah",
     "rank": "Assistant"
   },
   {
     "studentId": null,
     "name": "OWUSUWAH VICTORIA",
-    "office": "Section Leader - Obiri Yeboah",
+    "office": "Section Leader — Obiri Yeboah",
     "rank": "Main"
   },
   {
     "studentId": null,
     "name": "SANDRA KPOYIZUN",
-    "office": "Section Leader - Obiri Yeboah",
+    "office": "Section Leader — Obiri Yeboah",
     "rank": "Assistant"
   }
 ]);
@@ -3348,7 +3348,7 @@ function makeReport(p){
  return `<div class="report-page"><article class="report report-card">
  <div class="rhead ${headerSlots}"><div class="header-row"><div class="header-left">${hasSchoolLogo?`<img class="school-logo" src="${db.school.logo}" alt="" onload="if(this.naturalWidth>0&&this.naturalHeight>0){this.classList.add('image-ready')}else{const card=this.closest('.rhead');if(card){card.classList.remove('has-logo');card.classList.add('no-logo')}this.remove()}" onerror="const card=this.closest('.rhead');if(card){card.classList.remove('has-logo');card.classList.add('no-logo')}this.remove()">`:``}</div><div class="schoolhead header-center"><h2>GHANA EDUCATION SERVICE</h2><h3>NTONSO SDA PRIMARY "A" SCHOOL</h3><p>POST. OFFICE BOX 4</p></div><div class="header-right">${hasPupilPhoto?`<img class="pupil-photo" src="${p.photo}" alt="" onload="if(this.naturalWidth>0&&this.naturalHeight>0){this.classList.add('image-ready')}else{const card=this.closest('.rhead');if(card){card.classList.remove('has-photo');card.classList.add('no-photo')}this.remove()}" onerror="const card=this.closest('.rhead');if(card){card.classList.remove('has-photo');card.classList.add('no-photo')}this.remove()">`:``}</div></div><div class="ribbon">TERMINAL REPORT</div></div>
  <section class="student-details">
-  <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill"><span class="student-name-value">${esc(p.name||'')}</span>${prefectorialOffices.length?'<span class="prefect-office-badges">'+prefectorialOffices.map(a=>'<span class="prefect-office-badge">'+esc(a.office)+' - '+esc(a.rank)+'</span>').join(' ')+'</span>':''}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
+  <div class="detail-row row-one"><div><b>NAME:</b> <span class="fill"><span class="student-name-value">${esc(p.name||'')}</span>${prefectorialOffices.length?'<span class="prefect-office-badges">'+prefectorialOffices.map(a=>'<span class="prefect-office-badge">'+esc(a.office)+' — '+esc(a.rank)+'</span>').join(' ')+'</span>':''}</span></div><div><b>TERM:</b> <span class="fill">${esc(p.term||'')}</span></div></div>
   <div class="detail-row row-two"><div><b>CLASS:</b> <span class="fill">${esc(reportClassName)}</span></div><div><b>NUMBER ON ROLL:</b> <span class="fill">${rollCount}</span></div><div><b>VACATION DATE:</b> <span class="fill">${fmtDate(vacationValue)}</span></div></div>
   <div class="detail-row row-three"><div><b>NEXT TERM BEGINS ON:</b> <span class="fill">${fmtDate(nextTermValue)}</span></div><div><b>POSITION:</b> <span class="redval bio-position">${ordinal(clsPos)}</span></div><div><b>PROMOTED TO:</b> <span class="fill">${esc(promotedText)}</span></div></div>
   <div class="detail-row row-four"><span class="academic-year-inline"><b>ACADEMIC YEAR:</b> <span class="fill">${esc(p.year||'')}</span></span><span class="not-promoted-label"><b>NOT PROMOTED</b><span class="check-square">${notPromoted?'✓':''}</span></span></div>
