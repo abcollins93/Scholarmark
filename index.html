@@ -2999,7 +2999,7 @@ function renderBulkEdit(){
  const arr=records(),section=$('bulkEditSection');if(!section)return;
  section.style.display=arr.length?'block':'none';if(!arr.length){$('bulkEditBody').innerHTML='';return}
  $('bulkEditBody').innerHTML=arr.map((p,i)=>{let has=completedCount(p)>0,avg=has?average(p):null,g=has?grade(avg):'—';return `<tr data-bulk-pid="${esc(p.id)}"><td><input type="checkbox" data-bulk-select aria-label="Select ${esc(p.name||'student')}"></td><td>${i+1}</td><td>${esc(p.name||'Unnamed student')}</td><td>${has?avg.toFixed(1)+'% / '+g:'— / —'}</td><td><input type="number" min="0" max="999" step="1" inputmode="numeric" data-bulk-field="attendance" value="${esc(p.attendance??'')}" aria-label="Attendance days for ${esc(p.name||'student')}" placeholder="Days"></td><td><div class="bulk-row-editor"><select data-bulk-preset-for="conduct" aria-label="Choose conduct preset">${bulkPresetOptions(BULK_CONDUCT_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="conduct" value="${esc(p.conduct||'')}" placeholder="Or type custom conduct"></div></td><td><div class="bulk-row-editor"><select data-bulk-preset-for="interest" aria-label="Choose interest preset">${bulkPresetOptions(BULK_INTEREST_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="interest" value="${esc(p.interest||'')}" placeholder="Or type custom interest"></div></td><td><div class="bulk-row-editor"><select data-bulk-preset-for="teacherRemark" aria-label="Choose remark preset">${bulkPresetOptions(BULK_REMARK_PRESETS,'Choose preset')}</select><input type="text" data-bulk-field="teacherRemark" value="${esc(p.teacherRemark||'')}" placeholder="Or type custom remark"></div></td></tr>`}).join('');
- $('bulkEditBody').querySelectorAll('tr[data-bulk-pid]').forEach(tr=>{let p=arr.find(x=>x.id===tr.dataset.bulkPid);tr.querySelectorAll('[data-bulk-field]').forEach(inp=>{inp.oninput=()=>{p[inp.dataset.bulkField]=inp.value;if(inp.dataset.bulkField==='teacherRemark')p.remarks=inp.value;const sel=tr.querySelector('[data-bulk-preset-for="'+inp.dataset.bulkField+'"]');if(sel)sel.value='';save();if(!$('reportView').classList.contains('hidden')&&activeId===p.id)$('reportHost').innerHTML=makeReport(p)};});tr.querySelectorAll('[data-bulk-preset-for]').forEach(sel=>sel.onchange=()=>{const inp=tr.querySelector('[data-bulk-field="'+sel.dataset.bulkPresetFor+'"]');if(inp&&sel.value){inp.value=sel.value;inp.dispatchEvent(new Event('input',{bubbles:true}));}});});
+ $('bulkEditBody').querySelectorAll('tr[data-bulk-pid]').forEach(tr=>{let p=arr.find(x=>x.id===tr.dataset.bulkPid);tr.querySelectorAll('[data-bulk-field]').forEach(inp=>{inp.oninput=()=>{p[inp.dataset.bulkField]=inp.value;if(inp.dataset.bulkField==='teacherRemark')p.remarks=inp.value;const sel=tr.querySelector('[data-bulk-preset-for="'+inp.dataset.bulkField+'"]');if(sel)sel.value='';save();if(!$('reportView').classList.contains('hidden')&&activeId===p.id)$('reportHost').innerHTML=makeReport(p);warnUnmatchedBasic6Prefects(records())};});tr.querySelectorAll('[data-bulk-preset-for]').forEach(sel=>sel.onchange=()=>{const inp=tr.querySelector('[data-bulk-field="'+sel.dataset.bulkPresetFor+'"]');if(inp&&sel.value){inp.value=sel.value;inp.dispatchEvent(new Event('input',{bubbles:true}));}});});
 }
 function refreshBulkFeedbackReports(){save();renderBulkEdit();if(!$('reportView').classList.contains('hidden')&&getPupil())$('reportHost').innerHTML=makeReport(getPupil())}
 function autoFillBulkRemarks(){
@@ -3309,14 +3309,17 @@ const PREFECTORIAL_APPOINTMENTS_2026_2027 = Object.freeze([
   }
 ]);
 function normalizePrefectName(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function normalizePrefectAliasKey(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function normalizePrefectTokens(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean).sort()}
 function normalizePrefectClass(value){return String(value??'').trim().toUpperCase().replace(/^BASIC\s*/,'BS').replace(/\s+/g,'')}
-const BS6_PREFECT_ALIASES={
- 'KPOYISU SANDRA':'SANDRA KPOYIZUN',
- 'AKOFO PREMPEH DORA':'DORA AKOFFO PREMPEH',
- 'OWUSUAA VICTORIA':'OWUSUWAH VICTORIA'
-};
-// Build a validated, keyed lookup once so every single and bulk card uses the same populated source.
+const BS6_PREFECT_ALIASES=Object.freeze(Object.fromEntries([
+ ['APAU MABEL','MAYBEL APPAU'],
+ ['KPOYISU SANDRA','SANDRA KPOYIZUN'],
+ ['AKOFO PREMPEH DORA','DORA AKOFFO PREMPEH'],
+ ['OWUSUAA VICTORIA','OWUSUWAH VICTORIA'],
+ ['KWAME NTIAMOAH ASAMOAH','NTIAMOAH KWAME ASAMOAH'],
+ ['NORSHIE CHRISTABEL','CHRISTABEL NORSHIE']
+].map(([alias,target])=>[normalizePrefectAliasKey(alias),target])));
 const PREFECTORIAL_OFFICES_BY_NAME_2026_2027=Object.create(null);
 try{
  if(Array.isArray(PREFECTORIAL_APPOINTMENTS_2026_2027)){
@@ -3329,11 +3332,27 @@ try{
   });
  }
 }catch(mapError){console.warn('Prefect appointment lookup could not be prepared.',mapError)}
+function prefectTokenEditDistance(a,b,maxDistance=1){
+ if(a===b)return 0;
+ if(Math.abs(a.length-b.length)>maxDistance||Math.min(a.length,b.length)<5)return maxDistance+1;
+ let previous=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const current=[i];let rowMin=i;
+  for(let j=1;j<=b.length;j++){
+   const cost=a[i-1]===b[j-1]?0:1;
+   current[j]=Math.min(current[j-1]+1,previous[j]+1,previous[j-1]+cost);
+   rowMin=Math.min(rowMin,current[j]);
+  }
+  if(rowMin>maxDistance)return maxDistance+1;
+  previous=current;
+ }
+ return previous[b.length];
+}
 function prefectorialOfficesForPupil(p,cohort){
  const pupilYear=String(p?.academic_year??p?.year??'').trim().replace(/\s+/g,'');
  const pupilClass=normalizePrefectClass(p?.class_level??p?.className);
  if(pupilYear!=='2026/2027'||pupilClass!=='BS6')return [];
- if(!PREFECTORIAL_OFFICES_BY_NAME_2026_2027||!Object.keys(PREFECTORIAL_OFFICES_BY_NAME_2026_2027).length)return [];
+ if(!Object.keys(PREFECTORIAL_OFFICES_BY_NAME_2026_2027).length)return [];
  const appointments=Object.values(PREFECTORIAL_OFFICES_BY_NAME_2026_2027).flat();
  const studentId=String(p?.student_id??p?.studentId??p?.id??'').trim();
  const byId=studentId?appointments.filter(a=>a.studentId&&String(a.studentId)===studentId):[];
@@ -3344,18 +3363,15 @@ function prefectorialOfficesForPupil(p,cohort){
   try{
    const sameKey=pupils.filter(x=>{try{return x&&normalizePrefectName(x.name)===key}catch(e){return false}});
    const distinctIds=new Set(sameKey.map(x=>String(x.student_id??x.studentId??x.id??'').trim()||x));
-   if(distinctIds.size>1){
-    console.warn('Prefect badge withheld: multiple Basic 6 pupils share the same complete normalized name.',p?.name);
-    return false;
-   }
+   if(distinctIds.size>1){console.warn('Prefect badge withheld: multiple Basic 6 pupils share the same complete normalized name.',p?.name);return false}
    return true;
   }catch(collisionError){console.warn('Prefect duplicate check failed; withholding name-based badge.',collisionError);return false}
  };
  const exact=PREFECTORIAL_OFFICES_BY_NAME_2026_2027[key]||[];
  if(exact.length)return hasSafeNameIdentity()?exact:[];
- const aliasName=Object.entries(BS6_PREFECT_ALIASES).find(([alias])=>normalizePrefectName(alias)===key)?.[1];
- if(aliasName){
-  const aliasMatches=PREFECTORIAL_OFFICES_BY_NAME_2026_2027[normalizePrefectName(aliasName)]||[];
+ const aliasTarget=BS6_PREFECT_ALIASES[normalizePrefectAliasKey(p?.name)];
+ if(aliasTarget){
+  const aliasMatches=PREFECTORIAL_OFFICES_BY_NAME_2026_2027[normalizePrefectName(aliasTarget)]||[];
   if(aliasMatches.length)return hasSafeNameIdentity()?aliasMatches:[];
  }
  const pupilTokens=normalizePrefectTokens(p?.name);
@@ -3366,13 +3382,32 @@ function prefectorialOfficesForPupil(p,cohort){
    return appointmentTokens.length>0&&appointmentTokens.every(token=>pupilTokens.includes(token));
   }catch(recordError){console.warn('Skipping malformed prefect appointment during token matching.',recordError);return false}
  });
- if(!tokenMatches.length)return [];
- const matchedKeys=[...new Set(tokenMatches.map(a=>normalizePrefectName(a.name)))];
- if(matchedKeys.length!==1){
+ if(tokenMatches.length){
+  const matchedKeys=[...new Set(tokenMatches.map(a=>normalizePrefectName(a.name)))];
+  if(matchedKeys.length===1)return hasSafeNameIdentity()?tokenMatches:[];
   console.warn('Prefect badge withheld: name-token match is ambiguous.',p?.name);
   return [];
  }
- return hasSafeNameIdentity()?tokenMatches:[];
+ // Conservative one-edit token fallback: every appointment token must map to a distinct pupil token,
+ // at least two tokens must match, and only one appointment name may qualify.
+ const phoneticMatches=appointments.filter(a=>{
+  try{
+   const appointmentTokens=normalizePrefectTokens(a.name);
+   if(appointmentTokens.length<2||appointmentTokens.length>pupilTokens.length)return false;
+   const used=new Set();let matched=0;
+   for(const token of appointmentTokens){
+    const candidates=pupilTokens.map((candidate,index)=>({candidate,index,distance:prefectTokenEditDistance(token,candidate,1)}))
+     .filter(x=>x.distance<=1&&!used.has(x.index)).sort((x,y)=>x.distance-y.distance);
+    if(!candidates.length||candidates.length>1&&candidates[0].distance===candidates[1].distance)return false;
+    used.add(candidates[0].index);matched++;
+   }
+   return matched>=2;
+  }catch(recordError){console.warn('Skipping malformed prefect appointment during conservative name matching.',recordError);return false}
+ });
+ if(!phoneticMatches.length)return [];
+ const phoneticKeys=[...new Set(phoneticMatches.map(a=>normalizePrefectName(a.name)))];
+ if(phoneticKeys.length!==1){console.warn('Prefect badge withheld: phonetic name match is ambiguous.',p?.name);return []}
+ return hasSafeNameIdentity()?phoneticMatches:[];
 }
 function safePrefectorialOfficesForPupil(p,cohort){
  try{return prefectorialOfficesForPupil(p,cohort)}catch(error){console.warn('Prefect badge lookup failed for this pupil; continuing report generation.',error);return []}
@@ -3381,12 +3416,24 @@ function safePrefectBadgeHtml(offices){
  try{
   if(!Array.isArray(offices))return '';
   return '<span class="prefect-office-badges">'+offices.map(a=>{
-   try{
-    if(!a||!a.office||!a.rank)return '';
-    return '<span class="prefect-office-badge">'+esc(a.office)+' — '+esc(a.rank)+'</span>';
-   }catch(error){console.warn('Skipping malformed prefect badge.',error);return ''}
+   try{if(!a||!a.office||!a.rank)return '';return '<span class="prefect-office-badge">'+esc(a.office)+' — '+esc(a.rank)+'</span>'}
+   catch(error){console.warn('Skipping malformed prefect badge.',error);return ''}
   }).filter(Boolean).join(' ')+'</span>';
  }catch(error){console.warn('Prefect badge rendering failed; continuing report generation.',error);return ''}
+}
+function warnUnmatchedBasic6Prefects(pupils){
+ try{
+  const list=Array.isArray(pupils)?pupils:[];
+  const unmatched=list.filter(p=>{
+   try{
+    const year=String(p?.academic_year??p?.year??'').trim().replace(/\s+/g,'');
+    const cls=normalizePrefectClass(p?.class_level??p?.className);
+    return year==='2026/2027'&&cls==='BS6'&&!safePrefectorialOfficesForPupil(p,list).length;
+   }catch(e){return false}
+  }).map(p=>String(p?.name??'').trim()).filter(Boolean);
+  if(unmatched.length)console.warn('ScholarMark: Basic 6 (2026/2027) names without a matched prefect appointment. Review for missing spelling aliases:',[...new Set(unmatched)]);
+  else console.info('ScholarMark: all Basic 6 (2026/2027) names matched to prefect appointments.');
+ }catch(error){console.warn('Basic 6 prefect diagnostic could not be completed.',error)}
 }
 function makeReport(p){
  const hasSchoolLogo=typeof db.school.logo==='string'&&db.school.logo.trim().length>0;
@@ -3451,12 +3498,13 @@ $('addSubject').onclick=()=>{let v=$('subjectInput').value.trim();if(v&&!current
 $('addPupil').onclick=()=>{let p={id:id(),name:'',roll:'',className:$('class').value,term:$('term').value,year:$('year').value,marks:{},attendance:'',attendanceOut:'',vacation:$('vacation').value,reopen:$('reopen').value,promotion:'Promoted to next class'};records().push(p);activeId=p.id;syncAttendanceInputs();renderSheet();let inputs=$('sheetBody').querySelectorAll('tr:last-child [data-f="name"]');if(inputs[0])inputs[0].focus();save()};
 $('saveClass').onclick=()=>{updateActiveAttendance();records().forEach(p=>{p.className=$('class').value;p.term=$('term').value;p.year=$('year').value;p.vacation=$('vacation').value;p.reopen=$('reopen').value});save();refreshRowAndRanks();alert('Class records saved in this browser.')};
 $('generateSelected').onclick=()=>{if(!activeId)activeId=records()[0]?.id;if(!activeId){alert('Add at least one pupil first.');return}showReportTab()};
-$('pupilSelect').onchange=()=>{activeId=$('pupilSelect').value;syncAttendanceInputs();let p=getPupil();if(p)$('reportHost').innerHTML=makeReport(p)};
+$('pupilSelect').onchange=()=>{activeId=$('pupilSelect').value;syncAttendanceInputs();let p=getPupil();if(p){$('reportHost').innerHTML=makeReport(p);warnUnmatchedBasic6Prefects(records())}};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='report'){if(!activeId)activeId=records()[0]?.id;showReportTab()}else{$('reportView').classList.add('hidden');$('entryView').classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b))}});
 async function openSharedReportPrint(pupils,title){
  if(!pupils.length){alert('Add a pupil first.');return}
  const root=$('bulk-print-root');
  root.innerHTML=pupils.map(p=>makeReport(p)).join('');
+ warnUnmatchedBasic6Prefects(pupils);
  root.dataset.printTitle=title||'ScholarMark terminal reports';
 
  // Wait until every valid uploaded crest/photo has loaded before printing.
