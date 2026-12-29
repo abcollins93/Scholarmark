@@ -2890,6 +2890,82 @@ table.reporttable tfoot td{
 /* Right-aligned, legible printed headteacher signatory; shared by individual and bulk A4 reports. */
 .report-card .sign-block .headteacher-printed-name{display:block!important;width:100%!important;box-sizing:border-box!important;margin:2px 0 0!important;padding:0!important;font-size:11px!important;line-height:1.05!important;font-weight:600!important;letter-spacing:.15px!important;white-space:nowrap!important;overflow:visible!important;color:#172B4D!important;text-align:right!important}
 @media print{.report-card .sign-block .headteacher-printed-name,#bulk-print-root .report-card .sign-block .headteacher-printed-name{font-size:11px!important;line-height:1.05!important;color:#172B4D!important;white-space:nowrap!important;text-align:right!important}}
+
+/* Final signature-track alignment and headteacher ink (shared preview + individual/bulk ISO A4). */
+.report-card .sign,
+#bulk-print-root .report-card .sign{
+ display:grid!important;
+ grid-template-columns:minmax(0,48%) minmax(0,48%)!important;
+ grid-template-rows:auto!important;
+ justify-content:space-between!important;
+ align-items:end!important;
+ column-gap:4%!important;
+}
+.report-card .sign-block,
+#bulk-print-root .report-card .sign-block{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:18px auto 11.55px!important;
+ align-content:end!important;
+ align-items:end!important;
+ min-height:0!important;
+}
+.report-card .sign-block .sign-line,
+#bulk-print-root .report-card .sign-block .sign-line{
+ grid-row:1!important;
+ align-self:end!important;
+ margin:0 0 4px!important;
+}
+.report-card .sign-block>b,
+#bulk-print-root .report-card .sign-block>b{
+ grid-row:2!important;
+ align-self:start!important;
+}
+.report-card .sign-block:first-child::after,
+#bulk-print-root .report-card .sign-block:first-child::after{
+ content:""!important;
+ display:block!important;
+ grid-row:3!important;
+ min-height:11.55px!important;
+}
+.report-card .sign-block .headteacher-printed-name,
+#bulk-print-root .report-card .sign-block .headteacher-printed-name{
+ grid-row:3!important;
+ align-self:start!important;
+ margin:2px 0 0!important;
+ color:#000000!important;
+ font-size:11px!important;
+ line-height:1.05!important;
+ font-weight:600!important;
+ white-space:nowrap!important;
+ text-align:right!important;
+}
+@media print{
+ .report-card .sign,
+ #bulk-print-root .report-card .sign{
+  display:grid!important;
+  grid-template-columns:minmax(0,48%) minmax(0,48%)!important;
+  grid-template-rows:auto!important;
+  justify-content:space-between!important;
+  align-items:end!important;
+  column-gap:4%!important;
+ }
+ .report-card .sign-block,
+ #bulk-print-root .report-card .sign-block{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:18px auto 11.55px!important;
+  align-content:end!important;
+  align-items:end!important;
+ }
+ .report-card .sign-block .headteacher-printed-name,
+ #bulk-print-root .report-card .sign-block .headteacher-printed-name{
+  color:#000000!important;
+  font-size:11px!important;
+  line-height:1.05!important;
+  text-align:right!important;
+ }
+}
 </style></head>
 <body>
 <header><div class="brand"><div><h1>ScholarMark <span style="color:#e8c879">Class Report Portal</span></h1><p>Class-wide assessment, automatic grading and printable learner reports</p></div><span class="pill">BS1–BS6 · COMPETENCY-BASED GRADING</span></div></header>
