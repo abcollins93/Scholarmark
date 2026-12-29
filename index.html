@@ -3309,16 +3309,34 @@ const PREFECTORIAL_APPOINTMENTS_2026_2027 = Object.freeze([
   }
 ]);
 function normalizePrefectName(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function normalizePrefectTokens(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean).sort()}
 function normalizePrefectClass(value){return String(value??'').trim().toUpperCase().replace(/^BASIC\s*/,'BS').replace(/\s+/g,'')}
 function prefectorialOfficesForPupil(p,cohort){
- if(String(p.year??'').trim()!=='2026/2027'||normalizePrefectClass(p.className)!=='BS6')return [];
- const studentId=String(p.student_id??p.studentId??'').trim();
+ const pupilYear=String(p.academic_year??p.year??'').trim();
+ const pupilClass=normalizePrefectClass(p.class_level??p.className);
+ if(pupilYear!=='2026/2027'||pupilClass!=='BS6')return [];
+ const studentId=String(p.student_id??p.studentId??p.id??'').trim();
  const byId=studentId?PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>a.studentId&&String(a.studentId)===studentId):[];
  if(byId.length)return byId;
  const key=normalizePrefectName(p.name);if(!key)return [];
- const duplicates=(Array.isArray(cohort)?cohort:[]).filter(x=>normalizePrefectName(x.name)===key);
- if(duplicates.length!==1)return [];
- return PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>normalizePrefectName(a.name)===key);
+ const pupils=Array.isArray(cohort)?cohort:[];
+ // Suppress only a genuine duplicate: two distinct pupil records with the same complete normalized name.
+ const sameKey=pupils.filter(x=>normalizePrefectName(x.name)===key);
+ const distinctIds=new Set(sameKey.map(x=>String(x.student_id??x.studentId??x.id??'').trim()||x));
+ if(distinctIds.size>1)return [];
+ const exact=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>normalizePrefectName(a.name)===key);
+ if(exact.length)return exact;
+ // Token fallback allows reordered names and extra name parts, but never matches on a shared token alone.
+ const pupilTokens=normalizePrefectTokens(p.name);
+ if(!pupilTokens.length)return [];
+ const tokenMatches=PREFECTORIAL_APPOINTMENTS_2026_2027.filter(a=>{
+  const appointmentTokens=normalizePrefectTokens(a.name);
+  return appointmentTokens.length>0&&appointmentTokens.every(token=>pupilTokens.includes(token));
+ });
+ if(!tokenMatches.length)return [];
+ const matchedKeys=[...new Set(tokenMatches.map(a=>normalizePrefectName(a.name)))];
+ if(matchedKeys.length!==1)return [];
+ return tokenMatches;
 }
 function makeReport(p){
  const hasSchoolLogo=typeof db.school.logo==='string'&&db.school.logo.trim().length>0;
